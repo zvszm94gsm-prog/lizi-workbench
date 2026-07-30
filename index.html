@@ -1208,6 +1208,37 @@ body {
   background: linear-gradient(135deg, #6bcf94, #4fb877);
 }
 
+/* ---------- 手动记录做题量 ---------- */
+.manual-input-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: var(--card-2);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.manual-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.manual-field label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.manual-field .input { width: 100px; }
+.manual-tip {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+@media (max-width: 768px) {
+  .manual-input-row { flex-direction: column; align-items: stretch; }
+  .manual-field .input { width: 100%; }
+}
+
 /* ============================================================
    模态框
    ============================================================ */
@@ -1866,31 +1897,44 @@ function drawStudyChart(data, maxH) {
 function renderSubject(mk) {
   const m = moduleMap[mk];
   const main = $('#main');
-  const questions = DB.data.questions[mk] || [];
   const todayDone = Stats.todayDone(mk);
   const todayRate = todayDone > 0 ? Math.round(Stats.todayCorrect(mk) / todayDone * 100) : 0;
   const total = Stats.moduleTotal(mk);
   const wrong = (DB.data.wrongs[mk] || []).length;
 
-  // 常识判断需分类题库 + 速记；其他科目分类题库（用cat分组）
-  const cats = {};
-  questions.forEach(q => {
-    if (!cats[q.cat]) cats[q.cat] = [];
-    cats[q.cat].push(q);
-  });
-  const catNames = Object.keys(cats);
+  // 判断是否为"保留题库"的模块（常识判断 + 时政热点）
+  const hasBank = (mk === 'common' || mk === 'hotspot');
 
-  const catCards = catNames.map((c, idx) => `
-    <div class="cat-card" id="cat-${mk}-${idx}" onclick="toggleCat('${mk}','${idx}')">
-      <div class="cat-card-head">
-        <span class="cat-card-name">${c}</span>
-        <span class="cat-card-count">${cats[c].length} 题</span>
+  // 题库分类卡片（仅 hasBank 模块）
+  let bankBlock = '';
+  if (hasBank) {
+    const questions = DB.data.questions[mk] || [];
+    const cats = {};
+    questions.forEach(q => {
+      if (!cats[q.cat]) cats[q.cat] = [];
+      cats[q.cat].push(q);
+    });
+    const catNames = Object.keys(cats);
+    const catCards = catNames.map((c, idx) => `
+      <div class="cat-card" id="cat-${mk}-${idx}" onclick="toggleCat('${mk}','${idx}')">
+        <div class="cat-card-head">
+          <span class="cat-card-name">${c}</span>
+          <span class="cat-card-count">${cats[c].length} 题</span>
+        </div>
+        <div class="cat-card-body" id="cat-body-${mk}-${idx}" style="display:none;">
+          ${cats[c].map(q => renderQuestionCard(q, mk)).join('')}
+        </div>
       </div>
-      <div class="cat-card-body" id="cat-body-${mk}-${idx}" style="display:none;">
-        ${cats[c].map(q => renderQuestionCard(q, mk)).join('')}
-      </div>
-    </div>
-  `).join('');
+    `).join('');
+    bankBlock = `
+      <section class="block">
+        <div class="block-title"><span class="dot"></span>${m.name}专项题库
+          <button class="btn-mini" onclick="uploadQuestionDialog('${mk}')">＋ 上传题库</button>
+          <span class="block-hint">长按题目可加入错题本</span>
+        </div>
+        <div class="cat-grid">${catCards}</div>
+      </section>`;
+  }
 
   // 速记板块（仅常识判断）
   const notesBlock = (mk === 'common') ? `
@@ -1903,6 +1947,26 @@ function renderSubject(mk) {
       </div>
     </section>` : '';
 
+  // 手动输入做题统计板块（所有模块都有）
+  const manualBlock = `
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>手动记录做题量
+        <span class="block-hint">输入正确/错误题数，点保存</span>
+      </div>
+      <div class="manual-input-row">
+        <div class="manual-field">
+          <label>正确题数</label>
+          <input type="number" id="manualCorrect-${mk}" min="0" value="0" class="input small"/>
+        </div>
+        <div class="manual-field">
+          <label>错误题数</label>
+          <input type="number" id="manualWrong-${mk}" min="0" value="0" class="input small"/>
+        </div>
+        <button class="btn-primary" onclick="saveManualRecord('${mk}')">保存记录</button>
+      </div>
+      <div class="manual-tip" id="manualTip-${mk}"></div>
+    </section>`;
+
   main.innerHTML = `
     <div class="stat-row">
       <div class="stat-card"><div class="stat-label">今日刷题量</div><div class="stat-val">${todayDone}<span>题</span></div></div>
@@ -1911,18 +1975,15 @@ function renderSubject(mk) {
       <div class="stat-card"><div class="stat-label">错题数</div><div class="stat-val">${wrong}<span>题</span></div></div>
     </div>
 
-    <section class="block">
-      <div class="block-title"><span class="dot"></span>${m.name}专项题库
-        <button class="btn-mini" onclick="uploadQuestionDialog('${mk}')">＋ 上传题库</button>
-        <span class="block-hint">长按题目可加入错题本</span>
-      </div>
-      <div class="cat-grid">${catCards}</div>
-    </section>
+    ${manualBlock}
+
+    ${bankBlock}
 
     ${notesBlock}
 
     <section class="block">
       <div class="block-title"><span class="dot"></span>${m.name}错题本
+        <button class="btn-mini" onclick="addWrongManual('${mk}')">＋ 新增错题</button>
         <span class="block-hint">共 ${wrong} 题</span>
       </div>
       <div class="wrong-box" id="wrongBox-${mk}">
@@ -1931,8 +1992,91 @@ function renderSubject(mk) {
     </section>
   `;
   updateTopBar(mk);
-  // 绑定长按
-  bindLongPress(mk);
+  if (hasBank) bindLongPress(mk);
+}
+
+/* ---------- 手动记录做题量 ---------- */
+function saveManualRecord(mk) {
+  const correct = parseInt($(`#manualCorrect-${mk}`).value) || 0;
+  const wrong = parseInt($(`#manualWrong-${mk}`).value) || 0;
+  if (correct === 0 && wrong === 0) { toast('请输入题数'); return; }
+  const t = todayStr();
+  if (!DB.data.records[t]) DB.data.records[t] = {};
+  if (!DB.data.records[t][mk]) DB.data.records[t][mk] = { done: 0, correct: 0 };
+  DB.data.records[t][mk].done += (correct + wrong);
+  DB.data.records[t][mk].correct += correct;
+  DB.save();
+  toast(`已记录：对 ${correct} 题，错 ${wrong} 题`);
+  renderSubject(mk);
+}
+
+/* ---------- 手动新增错题 ---------- */
+function addWrongManual(mk) {
+  const m = moduleMap[mk];
+  const html = `
+    <div style="padding:18px;">
+      <h3 style="margin-bottom:12px;color:var(--pink-600);">📝 新增错题 — ${m.name}</h3>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">分类</label>
+        <input type="text" id="wrongCat" class="input" placeholder="如：法律常识 / 图形推理" style="width:100%;"/>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">题目</label>
+        <textarea id="wrongQ" class="input" placeholder="输入题干..." style="width:100%;min-height:80px;font-family:inherit;"></textarea>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">选项（每行一个，A. B. C. D.）</label>
+        <textarea id="wrongOpts" class="input" placeholder="A.选项1&#10;B.选项2&#10;C.选项3&#10;D.选项4" style="width:100%;min-height:90px;font-family:inherit;"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:12px;">
+        <div style="flex:1;">
+          <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">正确答案</label>
+          <select id="wrongAns" class="select" style="width:100%;">
+            <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+          </select>
+        </div>
+        <div style="flex:1;">
+          <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">我的答案</label>
+          <select id="wrongSel" class="select" style="width:100%;">
+            <option value="-1">未作答</option>
+            <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">解析</label>
+        <textarea id="wrongExp" class="input" placeholder="输入解析..." style="width:100%;min-height:60px;font-family:inherit;"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn-ghost" onclick="closeModal()">取消</button>
+        <button class="btn-primary" onclick="saveWrongManual('${mk}')">保存错题</button>
+      </div>
+    </div>`;
+  showModal(html);
+}
+
+function saveWrongManual(mk) {
+  const cat = $('#wrongCat').value.trim() || '未分类';
+  const q = $('#wrongQ').value.trim();
+  const optsRaw = $('#wrongOpts').value.trim().split('\n').map(s => s.trim()).filter(s => s);
+  const ans = parseInt($('#wrongAns').value) || 0;
+  const sel = parseInt($('#wrongSel').value);
+  const exp = $('#wrongExp').value.trim() || '暂无解析';
+  if (!q) { toast('请输入题目'); return; }
+  if (optsRaw.length < 2) { toast('请至少输入2个选项'); return; }
+  // 解析选项，去掉 A. B. 等前缀
+  const opts = optsRaw.map(o => o.replace(/^[A-D][.、．)\s]+/, ''));
+  DB.data.wrongs[mk] = DB.data.wrongs[mk] || [];
+  DB.data.wrongs[mk].unshift({
+    id: uid(), qid: 'manual-' + uid(), q, opts, ans, sel, exp, cat, ts: Date.now(), manual: true
+  });
+  DB.save();
+  closeModal();
+  toast('错题已保存');
+  // 刷新当前页错题本
+  const box = $(`#wrongBox-${mk}`);
+  if (box) box.innerHTML = renderWrongList(mk);
+  else renderSubject(mk);
 }
 
 function renderQuestionCard(q, mk) {
@@ -2160,7 +2304,10 @@ function renderHotspot() {
     </section>
 
     <section class="block">
-      <div class="block-title"><span class="dot"></span>时政错题本 <span class="block-hint">共 ${wrong} 题</span></div>
+      <div class="block-title"><span class="dot"></span>时政错题本
+        <button class="btn-mini" onclick="addWrongManual('hotspot')">＋ 新增错题</button>
+        <span class="block-hint">共 ${wrong} 题</span>
+      </div>
       <div class="wrong-box" id="wrongBox-hotspot">${renderWrongList('hotspot')}</div>
     </section>
   `;
