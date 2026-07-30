@@ -1,0 +1,2871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>栗子的工作台 · 考公备考助手</title>
+  <style>
+/* ============================================================
+   考公工作台 - 淡粉色简约清新 UI
+   ============================================================ */
+
+:root {
+  /* 主色调 - 淡粉系 */
+  --pink-50:  #fff5f7;
+  --pink-100: #ffe8ee;
+  --pink-150: #ffd9e3;
+  --pink-200: #ffc4d4;
+  --pink-300: #ffa3bc;
+  --pink-400: #ff8aa8;
+  --pink-500: #f76d8e;
+  --pink-600: #e85577;
+
+  /* 辅助色 */
+  --rose: #ffe4ea;
+  --peach: #fff0e8;
+  --cream: #fff8f0;
+  --mint: #e8f8f0;
+  --lilac: #f0e8ff;
+
+  --text-1: #4a2c3a;
+  --text-2: #7a5a68;
+  --text-3: #a89099;
+  --line: #f3dde4;
+  --line-2: #ffe8ee;
+
+  --bg: #fff8fa;
+  --card: #ffffff;
+  --card-2: #fff5f7;
+
+  --green: #6bcf94;
+  --orange: #ffb088;
+  --blue: #8ec9ff;
+  --yellow: #ffd98e;
+
+  --shadow-sm: 0 2px 8px rgba(247, 109, 142, 0.06);
+  --shadow-md: 0 4px 16px rgba(247, 109, 142, 0.10);
+  --shadow-lg: 0 8px 28px rgba(247, 109, 142, 0.14);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Twemoji Mozilla';
+  background: var(--bg);
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 整体布局 ---------- */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- 侧边导航栏 ---------- */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #fff0f4 0%, #ffe8ee 100%);
+  border-right: 1px solid var(--line);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  z-index: 100;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--pink-200); border-radius: 4px; }
+
+.logo {
+  padding: 8px 22px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-500));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-md);
+}
+.logo-text { font-size: 16px; font-weight: 700; color: var(--text-1); }
+.logo-text small { display: block; font-size: 11px; font-weight: 400; color: var(--text-3); margin-top: 2px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 22px;
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all .18s ease;
+  border-left: 3px solid transparent;
+  position: relative;
+}
+.nav-item:hover {
+  background: rgba(255, 164, 188, 0.14);
+  color: var(--text-1);
+}
+.nav-item.active {
+  background: rgba(255, 164, 188, 0.24);
+  color: var(--pink-600);
+  border-left-color: var(--pink-500);
+  font-weight: 600;
+}
+.nav-icon { font-size: 17px; width: 22px; text-align: center; }
+.nav-name { flex: 1; }
+
+.nav-footer {
+  margin-top: auto;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line-2);
+}
+.nav-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .15s;
+}
+.nav-user:hover { transform: translateY(-1px); }
+.nav-avatar {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--pink-200), var(--pink-300));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.nav-uname { font-size: 13px; font-weight: 600; color: var(--text-1); }
+
+/* ---------- 主内容区 ---------- */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px 40px;
+  margin-left: 220px;
+}
+#main {
+  transition: opacity .15s ease;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.topbar-date {
+  font-size: 13px;
+  color: var(--text-3);
+  background: var(--card);
+  padding: 6px 14px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-menu {
+  display: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 18px;
+  color: var(--pink-600);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.nav-backup {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.nav-backup .btn-ghost { flex: 1; font-size: 11px; padding: 5px 4px; }
+.btn-ghost.danger { color: #e85a5a; border-color: #ffd5d5; }
+
+/* ---------- 通用 block ---------- */
+.block {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line-2);
+}
+.block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 16px;
+}
+.block-title .dot {
+  width: 4px; height: 16px;
+  background: linear-gradient(180deg, var(--pink-300), var(--pink-500));
+  border-radius: 3px;
+}
+.block-title .btn-mini { margin-left: auto; }
+.block-hint {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.empty {
+  text-align: center;
+  padding: 30px 16px;
+  color: var(--text-3);
+  font-size: 13px;
+  background: var(--card-2);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(247, 109, 142, 0.3);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(247, 109, 142, 0.4); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: #fff;
+  color: var(--text-2);
+  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-ghost:hover { border-color: var(--pink-300); color: var(--pink-600); }
+.btn-ghost.sm { padding: 6px 12px; font-size: 12px; width: 100%; }
+
+.btn-mini {
+  background: var(--pink-100);
+  color: var(--pink-600);
+  border: none;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-mini:hover { background: var(--pink-200); }
+.btn-mini.danger { background: #ffeaea; color: #e85a5a; }
+.btn-mini.danger:hover { background: #ffd5d5; }
+
+/* ---------- 输入框 ---------- */
+.input, .select {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--text-1);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+  font-family: inherit;
+}
+.input:focus, .select:focus {
+  border-color: var(--pink-300);
+  box-shadow: 0 0 0 3px rgba(255, 164, 188, 0.18);
+}
+.input.small { width: 90px; }
+
+/* ============================================================
+   首页总览
+   ============================================================ */
+.home-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #fff0f4 0%, #ffe4ec 100%);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line-2);
+}
+.hero-hi {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+.hero-date {
+  font-size: 13px;
+  color: var(--text-2);
+  background: rgba(255,255,255,0.7);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px;
+}
+.hero-cards {
+  display: flex;
+  gap: 14px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 14px 20px;
+  min-width: 130px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255,255,255,0.6);
+}
+.hero-card.pink { background: linear-gradient(135deg, #fff, #ffe8ee); }
+.hero-card.rose { background: linear-gradient(135deg, #fff, #ffd9e3); }
+.hero-card.peach { background: linear-gradient(135deg, #fff, #fff0e8); }
+.hero-card-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.hero-card-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--pink-600);
+  line-height: 1;
+}
+.hero-card-val span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-left: 2px;
+}
+
+/* 六大模块卡片 */
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1280px) { .mod-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .mod-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.mod-card {
+  background: linear-gradient(135deg, #fff 0%, var(--card-2) 100%);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+  text-align: center;
+}
+.mod-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pink-200);
+}
+.mod-card-icon { font-size: 28px; margin-bottom: 8px; }
+.mod-card-name { font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 10px; }
+.mod-card-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-3);
+  margin-bottom: 8px;
+}
+.mod-card-stat b { color: var(--pink-600); font-size: 13px; }
+.mod-card-bar {
+  height: 5px;
+  background: var(--pink-50);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.mod-card-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+  border-radius: 3px;
+  transition: width .4s;
+}
+
+/* 计划进度 */
+.plan-progress-box {
+  background: var(--card-2);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.pp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.pp-rate {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--pink-600);
+}
+.pp-bar {
+  height: 10px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.04);
+}
+.pp-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+  border-radius: 6px;
+  transition: width .5s;
+}
+.pp-go {
+  margin-top: 12px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--pink-600);
+  cursor: pointer;
+  font-weight: 600;
+}
+.pp-go:hover { text-decoration: underline; }
+
+/* 图表 */
+.chart-box {
+  background: var(--card-2);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-x: auto;
+}
+.chart-svg { width: 100%; height: auto; min-width: 480px; display: block; }
+.chart-grid { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-line { fill: none; stroke: var(--pink-500); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart-line.done { stroke: var(--pink-500); }
+.chart-line.corr { stroke: #8ec9ff; }
+.chart-area { fill: url(#pinkGrad); opacity: 0.3; }
+.chart-dot { fill: var(--pink-500); stroke: #fff; stroke-width: 2; }
+.chart-dot.done { fill: var(--pink-500); }
+.chart-dot.corr { fill: #8ec9ff; }
+.chart-x, .chart-y { font-size: 10px; fill: var(--text-3); font-family: inherit; }
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.chart-legend .lg { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.chart-legend .lg.done { background: var(--pink-500); }
+.chart-legend .lg.corr { background: #8ec9ff; }
+
+/* ============================================================
+   统计行
+   ============================================================ */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 900px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--pink-300), var(--pink-500));
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.stat-val {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--pink-600);
+  line-height: 1;
+}
+.stat-val span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-left: 3px;
+}
+
+/* ============================================================
+   科目页 - 题库
+   ============================================================ */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (max-width: 760px) { .cat-grid { grid-template-columns: 1fr; } }
+
+.cat-card {
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .15s;
+}
+.cat-card.open { border-color: var(--pink-200); }
+.cat-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fff, var(--card-2));
+}
+.cat-card-head:hover { background: var(--pink-50); }
+.cat-card-name { font-size: 14px; font-weight: 600; color: var(--text-1); }
+.cat-card-count {
+  font-size: 12px;
+  color: var(--pink-600);
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.cat-card-body {
+  padding: 4px 14px 14px;
+}
+
+/* 题目卡 */
+.q-card {
+  background: #fff;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin: 10px 0;
+  transition: box-shadow .15s, border-color .15s, transform .1s;
+  user-select: none;
+}
+.q-card:hover { box-shadow: var(--shadow-sm); }
+.q-card:active { transform: scale(0.99); }
+.q-card.right { border-left: 3px solid var(--green); background: linear-gradient(90deg, #f0fbf3, #fff 40%); }
+.q-card.wrong { border-left: 3px solid var(--pink-500); background: linear-gradient(90deg, #fff5f7, #fff 40%); }
+
+.q-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+.q-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (max-width: 560px) { .q-opts { grid-template-columns: 1fr; } }
+.q-opt {
+  text-align: left;
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--text-1);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.q-opt:hover { background: var(--pink-100); border-color: var(--pink-200); }
+.q-opt.ans {
+  background: linear-gradient(135deg, #d8f5e3, #c4eed4);
+  border-color: var(--green);
+  color: #2d7a4a;
+  font-weight: 600;
+}
+.q-opt.sel-wrong {
+  background: linear-gradient(135deg, #ffd9e3, #ffc4d4);
+  border-color: var(--pink-500);
+  color: var(--pink-600);
+  font-weight: 600;
+}
+.q-exp {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.7;
+  display: none;
+}
+.q-exp.show { display: block; }
+.q-exp b { color: var(--pink-600); }
+.q-wrong-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  background: var(--pink-200);
+  color: var(--pink-600);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ---------- 速记 ---------- */
+.note-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.note-item {
+  background: linear-gradient(135deg, #fff, var(--card-2));
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  position: relative;
+}
+.note-t {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin-bottom: 6px;
+}
+.note-c {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.note-ops { text-align: right; }
+
+/* ---------- 错题本 ---------- */
+.wrong-box { }
+.wrong-cat {
+  background: var(--card-2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.wrong-cat-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+.wrong-cat-title span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-left: 6px;
+}
+.wrong-item {
+  background: #fff;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.wrong-q { font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 8px; line-height: 1.6; }
+.wrong-opts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.wopt {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--card-2);
+  color: var(--text-2);
+}
+.wopt.ans { background: #d8f5e3; color: #2d7a4a; font-weight: 600; }
+.wopt.sel { background: #ffd9e3; color: var(--pink-600); font-weight: 600; }
+.wrong-exp {
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--cream);
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  line-height: 1.7;
+}
+.wrong-exp b { color: var(--pink-600); }
+
+/* ---------- 时政热点 ---------- */
+.hotspot-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.hotspot-item {
+  background: linear-gradient(135deg, #fff, var(--card-2));
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.hs-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.hs-tag {
+  background: linear-gradient(135deg, var(--pink-300), var(--pink-400));
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.hs-title { font-size: 14px; font-weight: 700; color: var(--text-1); flex: 1; }
+.hs-date { font-size: 11px; color: var(--text-3); }
+.hs-c { font-size: 13px; color: var(--text-2); line-height: 1.7; margin-bottom: 8px; }
+.q-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+
+/* ============================================================
+   每日计划
+   ============================================================ */
+.plan-add {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.plan-add .input { flex: 1; min-width: 200px; }
+
+.plan-list { display: flex; flex-direction: column; gap: 10px; }
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  transition: opacity .2s;
+}
+.plan-item.done { opacity: 0.6; }
+.plan-item.done .plan-item-content { text-decoration: line-through; color: var(--text-3); }
+
+.check { position: relative; cursor: pointer; display: inline-block; width: 22px; height: 22px; flex-shrink: 0; }
+.check input { position: absolute; opacity: 0; }
+.check span {
+  display: block;
+  width: 22px; height: 22px;
+  border: 2px solid var(--pink-200);
+  border-radius: 7px;
+  background: #fff;
+  transition: all .15s;
+  position: relative;
+}
+.check input:checked + span {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  border-color: var(--pink-500);
+}
+.check input:checked + span::after {
+  content: '✓';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.plan-item-main { flex: 1; }
+.plan-item-content { font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 3px; }
+.plan-item-meta { display: flex; gap: 12px; font-size: 11px; color: var(--text-3); }
+.pm-mod { color: var(--pink-600); font-weight: 600; }
+
+/* 模块统计表 */
+.mod-stat-table {
+  background: var(--card-2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.mst-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--line-2);
+}
+.mst-row:last-child { border-bottom: none; }
+.mst-row.head {
+  background: linear-gradient(135deg, var(--pink-100), var(--pink-150));
+  font-weight: 700;
+  color: var(--text-1);
+  font-size: 12px;
+}
+.mst-row b { color: var(--pink-600); }
+
+/* 打卡日历 */
+.checkin-box {
+  background: var(--card-2);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.cal-head {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+.cal-head span { font-size: 16px; font-weight: 700; color: var(--text-1); }
+.cal-nav {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--pink-600);
+  transition: all .15s;
+}
+.cal-nav:hover { background: var(--pink-100); border-color: var(--pink-200); }
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  margin-bottom: 6px;
+}
+.cal-week span {
+  font-size: 12px;
+  color: var(--text-3);
+  padding: 6px 0;
+  font-weight: 600;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--line-2);
+  transition: all .15s;
+  position: relative;
+}
+.cal-cell:hover { border-color: var(--pink-200); transform: scale(1.04); }
+.cal-cell.empty { background: transparent; border: none; cursor: default; }
+.cal-cell.empty:hover { transform: none; }
+.cal-cell.today { border: 2px solid var(--pink-500); font-weight: 700; color: var(--pink-600); }
+.cal-cell i {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--pink-600);
+  margin-top: 1px;
+}
+.cal-cell.lv1 { background: #fff0f4; }
+.cal-cell.lv2 { background: #ffd9e3; }
+.cal-cell.lv3 { background: #ffb3c6; color: #fff; }
+.cal-cell.lv3 i { color: #fff; }
+.cal-cell.lv4 { background: linear-gradient(135deg, var(--pink-400), var(--pink-500)); color: #fff; }
+.cal-cell.lv4 i { color: #fff; }
+
+.cal-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.cs-item {
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+}
+.cs-item span { display: block; font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
+.cs-item b { font-size: 18px; color: var(--pink-600); }
+
+.checkin-set {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+}
+.cs-label { font-size: 13px; font-weight: 600; color: var(--text-1); margin-bottom: 10px; }
+.cs-hours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.hour-btn {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.hour-btn:hover { border-color: var(--pink-200); }
+.hour-btn.active {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  border-color: var(--pink-500);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(247, 109, 142, 0.3);
+}
+.cs-actions { display: flex; gap: 10px; }
+
+/* ============================================================
+   错题汇总页
+   ============================================================ */
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.ftab {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.ftab:hover { border-color: var(--pink-200); }
+.ftab.active {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  border-color: var(--pink-500);
+  color: #fff;
+  font-weight: 600;
+}
+.wrong-mod-block {
+  background: var(--card-2);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.wrong-mod-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pink-600);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--pink-100);
+}
+.wrong-mod-title span { font-size: 12px; color: var(--text-3); font-weight: 500; margin-left: 6px; }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, var(--text-1), #5a3645);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 22px;
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: all .25s;
+  pointer-events: none;
+  z-index: 9999;
+}
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--pink-200); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--pink-300); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 响应式 ---------- */
+/* 平板端 (768px - 1024px) */
+@media (max-width: 1024px) {
+  .sidebar { width: 180px; }
+  .main { margin-left: 180px; padding: 20px 24px 32px; }
+  .mod-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .hero-cards { flex-wrap: wrap; }
+  .hero-card { min-width: 110px; }
+}
+
+/* 手机端 (< 768px) - 底部导航 */
+@media (max-width: 768px) {
+  .app { flex-direction: column; }
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 0;
+    border-right: none;
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    overflow-y: hidden;
+    z-index: 100;
+    background: linear-gradient(180deg, #fff5f7, #ffe8ee);
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .logo { display: none; }
+  .nav-list {
+    display: flex !important;
+    flex-direction: row;
+    gap: 0;
+    padding: 0;
+    flex: 1;
+  }
+  .nav-item {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    min-width: 64px;
+    font-size: 11px;
+  }
+  .nav-item.active {
+    border-left: none;
+    border-bottom-color: var(--pink-500);
+    background: transparent;
+  }
+  .nav-item:hover { background: transparent; }
+  .nav-icon { font-size: 18px; }
+  .nav-name { font-size: 10px; line-height: 1.2; }
+  .nav-footer { display: none !important; }
+
+  .main {
+    margin-left: 0 !important;
+    padding: 16px 14px 90px;
+  }
+  .topbar { margin-bottom: 14px; }
+  .topbar-title { font-size: 18px; }
+  .topbar-date { font-size: 11px; padding: 4px 10px; }
+  .topbar-menu { display: flex; }
+
+  .home-hero { flex-direction: column; padding: 18px; }
+  .hero-hi { font-size: 18px; }
+  .hero-cards { width: 100%; flex-wrap: wrap; gap: 10px; }
+  .hero-card { min-width: calc(50% - 5px); padding: 12px; }
+  .hero-card-val { font-size: 22px; }
+
+  .mod-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+  .mod-card { padding: 12px 10px; }
+  .mod-card-icon { font-size: 24px; }
+
+  .stat-row { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+  .stat-card { padding: 12px 14px; }
+  .stat-val { font-size: 22px; }
+
+  .cat-grid { grid-template-columns: 1fr !important; }
+  .q-opts { grid-template-columns: 1fr !important; }
+  .q-list { grid-template-columns: 1fr !important; }
+  .hotspot-list { grid-template-columns: 1fr !important; }
+
+  .plan-add { flex-direction: column; align-items: stretch; }
+  .plan-add .input, .plan-add .select { width: 100%; }
+  .plan-item { flex-wrap: wrap; gap: 8px; }
+
+  .mod-stat-table { font-size: 12px; }
+  .mst-row { grid-template-columns: 1.5fr 1fr 1fr 1fr; padding: 9px 10px; }
+
+  .cal-grid { gap: 2px; }
+  .cal-cell { font-size: 10px; border-radius: 6px; }
+  .cal-cell i { font-size: 8px; }
+  .cal-summary { grid-template-columns: 1fr; gap: 8px; }
+  .cs-item b { font-size: 16px; }
+
+  .chart-svg { min-width: 320px; }
+  .chart-box { padding: 10px; }
+
+  .block { padding: 14px 16px; border-radius: 16px; }
+  .block-title { font-size: 14px; flex-wrap: wrap; gap: 6px; }
+  .block-hint { width: 100%; }
+
+  .modal-box { max-width: 95vw; }
+}
+
+/* 小手机端 (< 380px) */
+@media (max-width: 380px) {
+  .nav-item { min-width: 56px; padding: 6px 6px; }
+  .nav-icon { font-size: 16px; }
+  .nav-name { font-size: 9px; }
+  .hero-card { min-width: 100%; }
+  .mod-grid { grid-template-columns: 1fr !important; }
+}
+
+/* 平板横放优化 (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav-item { padding: 10px 16px; }
+  .nav-name { font-size: 13px; }
+  .main { padding: 20px 22px 32px; }
+}
+
+/* ============================================================
+   时政筛选 + 科学报要闻
+   ============================================================ */
+.hs-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.hftab {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all .15s;
+  font-family: inherit;
+}
+.hftab:hover { border-color: var(--pink-200); }
+.hftab.active {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  border-color: var(--pink-500);
+  color: #fff;
+  font-weight: 600;
+}
+
+.hotspot-item.sci {
+  background: linear-gradient(135deg, #fff, var(--mint));
+  border-color: #c4eed4;
+}
+.hs-tag.sci {
+  background: linear-gradient(135deg, #6bcf94, #4fb877);
+}
+
+/* ============================================================
+   模态框
+   ============================================================ */
+.modal-mask {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 44, 58, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  animation: modalIn .2s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-box code { color: var(--pink-600); }
+
+</style>
+</head>
+<body>
+  <div class="app">
+    <!-- 侧边导航栏 -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">🌰</div>
+        <div class="logo-text">栗子的工作台<small>考公备考，从今天开始</small></div>
+      </div>
+      <nav id="nav" class="nav-list">
+    <div class="nav-item active" data-route="home" onclick="navigate('home')"><span class="nav-icon">🏠</span><span class="nav-name">首页总览</span></div>
+    <div class="nav-item" data-route="common" onclick="navigate('common')"><span class="nav-icon">📚</span><span class="nav-name">常识判断</span></div>
+    <div class="nav-item" data-route="hotspot" onclick="navigate('hotspot')"><span class="nav-icon">📰</span><span class="nav-name">时政热点</span></div>
+    <div class="nav-item" data-route="speech" onclick="navigate('speech')"><span class="nav-icon">📖</span><span class="nav-name">言语理解</span></div>
+    <div class="nav-item" data-route="reasoning" onclick="navigate('reasoning')"><span class="nav-icon">🧩</span><span class="nav-name">判断推理</span></div>
+    <div class="nav-item" data-route="quantity" onclick="navigate('quantity')"><span class="nav-icon">📕</span><span class="nav-name">数量关系</span></div>
+    <div class="nav-item" data-route="data" onclick="navigate('data')"><span class="nav-icon">🗞️</span><span class="nav-name">资料分析</span></div>
+    <div class="nav-item" data-route="plan" onclick="navigate('plan')"><span class="nav-icon">📆</span><span class="nav-name">每日计划</span></div>
+    <div class="nav-item" data-route="wrong" onclick="navigate('wrong')"><span class="nav-icon">📝</span><span class="nav-name">错题记录</span></div>
+  </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main">
+      <!-- 顶部栏 -->
+      <div class="topbar">
+        <div class="topbar-title" id="pageTitle">首页总览</div>
+        <div class="topbar-right">
+          <span class="topbar-date" id="pageDate"></span>
+          <button class="topbar-menu" onclick="showMobileMenu()" aria-label="菜单">☰</button>
+        </div>
+      </div>
+      <div id="main"><div class="block"><div class="block-title">正在加载...</div><div class="empty">页面正在准备中，请稍候</div></div></div>
+    </main>
+  </div>
+
+  <script defer>
+/* ============================================================
+   考公工作台 - 核心应用 JS
+   数据模型 + 路由 + 组件渲染
+   ============================================================ */
+
+/* ---------- 工具函数 ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const todayStr = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+};
+const fmtDate = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate()-n); return fmtDate(d); };
+
+/* ---------- 数据存储层（localStorage） ---------- */
+const DB = {
+  KEY: 'kaogong_db_v1',
+  data: null,
+  defaults() {
+    return {
+      user: { name: '栗子', createdAt: todayStr() },
+      // 题库
+      questions: {}, // {moduleKey: [question]}
+      // 错题本: {moduleKey: [wrongQuestion]}
+      wrongs: {},
+      // 常识速记词条
+      notes: { common: [] },
+      // 时政热点
+      hotspot: [],
+      // 中国科学报要闻
+      sciNews: [],
+      // 每日计划
+      plans: {}, // {date: [planItem]}
+      // 做题记录（按日）
+      records: {}, // {date: {moduleKey: {done, correct}}}
+      // 打卡记录 {date: hours}
+      checkins: {},
+      // 学习时长（按日，单位h）{date: hours}
+      studyTime: {}
+    };
+  },
+  load() {
+    if (this.data) return this.data;
+    let raw = null;
+    try { raw = localStorage.getItem(this.KEY); } catch(e) {}
+    try {
+      this.data = raw ? JSON.parse(raw) : this.defaults();
+      // 合并默认字段
+      const def = this.defaults();
+      for (const k in def) if (!(k in this.data)) this.data[k] = def[k];
+      for (const m of MODULES) {
+        if (!this.data.questions[m.key]) this.data.questions[m.key] = [];
+        if (!this.data.wrongs[m.key]) this.data.wrongs[m.key] = [];
+      }
+    } catch(e) {
+      this.data = this.defaults();
+    }
+    return this.data;
+  },
+  save() {
+    try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch(e) {}
+  },
+  reset() {
+    this.data = this.defaults();
+    this.save();
+  }
+};
+
+/* ---------- 模块定义 ---------- */
+const MODULES = [
+  { key: 'common',     name: '常识判断', icon: '📚' },
+  { key: 'hotspot',    name: '时政热点', icon: '📰' },
+  { key: 'speech',     name: '言语理解', icon: '📖' },
+  { key: 'reasoning',  name: '判断推理', icon: '🧩' },
+  { key: 'quantity',   name: '数量关系', icon: '📕' },
+  { key: 'data',       name: '资料分析', icon: '🗞️' },
+];
+
+const moduleMap = Object.fromEntries(MODULES.map(m => [m.key, m]));
+
+/* ---------- 内置题库（精简示例，覆盖各模块） ---------- */
+const SEED_QUESTIONS = {
+  common: [
+    { cat: '法律常识', q: '我国宪法规定，中华人民共和国的国家机构实行什么原则？', opts: ['民主集中制','首长负责制','三权分立','集体负责制'], ans: 0, exp: '《宪法》第三条：中华人民共和国的国家机构实行民主集中制的原则。' },
+    { cat: '法律常识', q: '下列哪项不属于我国《刑法》规定的主刑？', opts: ['管制','拘役','罚金','有期徒刑'], ans: 2, exp: '主刑包括管制、拘役、有期徒刑、无期徒刑、死刑；罚金属于附加刑。' },
+    { cat: '法律常识', q: '根据《民法典》，限制民事行为能力人的年龄是？', opts: ['6周岁','8周岁','10周岁','14周岁'], ans: 1, exp: '《民法典》第十九条：八周岁以上的未成年人为限制民事行为能力人。' },
+    { cat: '法律常识', q: '我国现行宪法是哪一年颁布的？', opts: ['1954年','1975年','1978年','1982年'], ans: 3, exp: '现行宪法为1982年宪法，其后经过多次修正。' },
+    { cat: '人文历史', q: '“贞观之治”是哪位皇帝在位时期的盛世？', opts: ['唐高祖','唐太宗','唐玄宗','唐高宗'], ans: 1, exp: '贞观是唐太宗李世民的年号，贞观之治是其统治时期的治世。' },
+    { cat: '人文历史', q: '下列哪部作品不属于“四大名著”？', opts: ['《红楼梦》','《聊斋志异》','《西游记》','《水浒传》'], ans: 1, exp: '四大名著为《三国演义》《水浒传》《西游记》《红楼梦》。' },
+    { cat: '人文历史', q: '“百家争鸣”出现在我国哪个历史时期？', opts: ['夏商周','春秋战国','秦汉','魏晋'], ans: 1, exp: '春秋战国时期，诸子百家兴起，形成百家争鸣局面。' },
+    { cat: '人文历史', q: '科举制度正式创立于哪个朝代？', opts: ['汉朝','隋朝','唐朝','宋朝'], ans: 1, exp: '隋炀帝大业元年始建进士科，科举制正式创立。' },
+    { cat: '科技常识', q: '光的三原色是？', opts: ['红黄蓝','红绿蓝','青品黄','红蓝绿'], ans: 1, exp: '光的三原色为红、绿、蓝（RGB），颜料三原色为青、品、黄。' },
+    { cat: '科技常识', q: '下列哪种气体是温室气体？', opts: ['氧气','氮气','二氧化碳','氢气'], ans: 2, exp: 'CO₂是主要温室气体，还有甲烷、水蒸气等。' },
+    { cat: '科技常识', q: '人体最大的器官是？', opts: ['肝脏','皮肤','肺','大脑'], ans: 1, exp: '皮肤是人体面积最大的器官，成人约1.5-2平方米。' },
+    { cat: '科技常识', q: 'DNA的双螺旋结构由谁发现？', opts: ['爱因斯坦','沃森和克里克','达尔文','孟德尔'], ans: 1, exp: '1953年沃森和克里克提出DNA双螺旋结构模型。' },
+    { cat: '地理常识', q: '我国最长的河流是？', opts: ['黄河','长江','珠江','黑龙江'], ans: 1, exp: '长江全长约6300公里，是我国第一长河，世界第三长河。' },
+    { cat: '地理常识', q: '世界上海拔最高的山峰是？', opts: ['乔戈里峰','珠穆朗玛峰','干城章嘉峰','洛子峰'], ans: 1, exp: '珠穆朗玛峰海拔8848.86米，为世界第一高峰。' },
+    { cat: '地理常识', q: '我国面积最大的省级行政区是？', opts: ['西藏','内蒙古','新疆','青海'], ans: 2, exp: '新疆维吾尔自治区面积约166万平方公里，是我国面积最大的省级行政区。' },
+    { cat: '地理常识', q: '北回归线的纬度大约是？', opts: ['23.5°N','66.5°N','0°','30°N'], ans: 0, exp: '北回归线约为北纬23.5°，南回归线约为南纬23.5°。' },
+  ],
+  hotspot: [
+    { cat: '时政热点', q: '2024年是中华人民共和国成立多少周年？', opts: ['70周年','75周年','80周年','65周年'], ans: 1, exp: '1949年建国，2024年为75周年。' },
+    { cat: '时政热点', q: '“两个一百年”奋斗目标中，第二个百年目标是到哪一年建成社会主义现代化强国？', opts: ['2035年','2049年','2050年','2060年'], ans: 1, exp: '到新中国成立100年时（2049年）建成富强民主文明和谐美丽的社会主义现代化强国。' },
+    { cat: '时政热点', q: '我国新发展理念包括创新、协调、绿色、开放和？', opts: ['共享','公平','共赢','和谐'], ans: 0, exp: '新发展理念：创新、协调、绿色、开放、共享。' },
+    { cat: '时政热点', q: '“一带一路”倡议提出于哪一年？', opts: ['2012年','2013年','2014年','2015年'], ans: 1, exp: '2013年习近平主席先后提出建设“丝绸之路经济带”和“21世纪海上丝绸之路”。' },
+  ],
+  speech: [
+    { cat: '逻辑填空', q: '依次填入划横线处最恰当的一组是：这道题____，让人无从下手。', opts: ['艰深','艰难','艰苦','艰辛'], ans: 0, exp: '“艰深”指道理、文辞深奥难懂，多形容题目、理论；艰难多形容处境；艰苦多指条件；艰辛多指生活。' },
+    { cat: '逻辑填空', q: '“他____地完成了任务”，最合适的填词是？', opts: ['出色','出众','出奇','出场'], ans: 0, exp: '“出色”指格外好，与“完成任务”搭配恰当。' },
+    { cat: '片段阅读', q: '“书山有路勤为径，学海无涯苦作舟”强调的是？', opts: ['天赋','勤奋','方法','机遇'], ans: 1, exp: '该句出自韩愈，强调勤奋学习的重要性。' },
+    { cat: '片段阅读', q: '“近朱者赤，近墨者黑”说明什么道理？', opts: ['环境对人影响大','人各有志','颜色会变化','友情可贵'], ans: 0, exp: '该句强调环境对人的影响。' },
+    { cat: '语句表达', q: '下列句子没有语病的是？', opts: ['通过这次活动，使我学到了很多','他大约用了差不多三个小时','我们必须认真克服并发现缺点','他积极锻炼身体，很少生病'], ans: 3, exp: 'A缺主语；B语义重复；C语序不当；D正确。' },
+  ],
+  reasoning: [
+    { cat: '图形推理', q: '一组图形按规律变化，已知前三个为1个圆、2个圆、3个圆，第四个应该是？', opts: ['2个圆','4个圆','5个圆','6个圆'], ans: 1, exp: '数量递增规律，第四个为4个圆。' },
+    { cat: '图形推理', q: '下图中与众不同的是？', opts: ['三角形','正方形','圆形','梯形'], ans: 2, exp: '圆形是曲线图形，其余为直线图形。' },
+    { cat: '定义判断', q: '“晕轮效应”指对他人的某些特征形成好印象后，将这种好印象扩大到其他特征。下列属于晕轮效应的是？', opts: ['因某明星长得帅而认为他演技也好','因天气好而心情好','因成绩差而被批评','因迟到而被罚站'], ans: 0, exp: '由外貌好扩散到演技好，符合晕轮效应定义。' },
+    { cat: '逻辑判断', q: '“所有A都是B，所有B都是C”，则可推出？', opts: ['所有C都是A','所有A都是C','有些A不是C','所有B都是A'], ans: 1, exp: '三段论：A→B，B→C，故A→C。' },
+    { cat: '逻辑判断', q: '“如果下雨，地就会湿”，下列等价命题是？', opts: ['如果不下雨，地不会湿','如果地没湿，说明没下雨','如果地湿了，说明下雨了','下雨和地湿无关'], ans: 1, exp: '逆否命题：¬湿→¬雨，与原命题等价。' },
+    { cat: '类比推理', q: '医生：医院  相当于  教师：？', opts: ['学校','课本','学生','课堂'], ans: 0, exp: '职业与工作场所的对应关系。' },
+  ],
+  quantity: [
+    { cat: '工程问题', q: '一项工程，甲单独做10天完成，乙单独做15天完成，两人合做几天完成？', opts: ['5天','6天','7天','8天'], ans: 1, exp: '1/(1/10+1/15)=1/(1/6)=6天。' },
+    { cat: '行程问题', q: '甲乙两人从A、B两地相向而行，甲速5km/h，乙速3km/h，AB相距24km，几小时后相遇？', opts: ['2小时','3小时','4小时','5小时'], ans: 1, exp: '24/(5+3)=3小时。' },
+    { cat: '利润问题', q: '商品进价100元，标价150元，打8折出售，利润率是多少？', opts: ['10%','15%','20%','25%'], ans: 2, exp: '售价120元，利润20元，利润率20/100=20%。' },
+    { cat: '排列组合', q: '从5人中选3人排队，共有多少种排法？', opts: ['10','20','60','120'], ans: 2, exp: 'A(5,3)=5×4×3=60。' },
+    { cat: '概率问题', q: '掷一枚骰子，得到偶数的概率是？', opts: ['1/6','1/3','1/2','2/3'], ans: 2, exp: '偶数为2、4、6共3个，概率3/6=1/2。' },
+    { cat: '数列', q: '2,4,8,16,?，问号处应为？', opts: ['24','32','64','18'], ans: 1, exp: '等比数列，公比2，下一项32。' },
+  ],
+  data: [
+    { cat: '文字资料', q: '某地2023年GDP为1000亿元，同比增长8%，则2022年GDP约为？', opts: ['920亿','926亿','935亿','950亿'], ans: 1, exp: '1000/1.08≈925.9≈926亿。' },
+    { cat: '表格资料', q: '某产品1月销量100件，2月销量120件，环比增长率是？', opts: ['10%','15%','20%','25%'], ans: 2, exp: '(120-100)/100=20%。' },
+    { cat: '图形资料', q: '某公司2020-2023年利润分别为50、60、55、70万元，哪年增长率最高？', opts: ['2021年','2022年','2023年','无法确定'], ans: 2, exp: '2021增长20%，2022下降8.3%，2023增长27.3%，最高为2023年。' },
+    { cat: '综合资料', q: '某班50人，平均分80分，若每人都提高2分，新平均分是？', opts: ['80','81','82','83'], ans: 2, exp: '总分增加50×2=100，平均分增加2，新平均82。' },
+  ],
+};
+
+/* 内置常识速记词条 */
+const SEED_NOTES = {
+  common: [
+    { id: uid(), t: '宪法核心原则', c: '我国宪法核心原则：人民主权、基本人权、法治原则、民主集中制。' },
+    { id: uid(), t: '三省六部制', c: '隋朝确立三省六部制：三省为中书省、门下省、尚书省；六部为吏、户、礼、兵、刑、工。' },
+    { id: uid(), t: '光合作用', c: '绿色植物利用光能，将CO₂和H₂O合成有机物并释放O₂，场所是叶绿体。' },
+    { id: uid(), t: '我国四大高原', c: '青藏高原、内蒙古高原、黄土高原、云贵高原。' },
+  ]
+};
+
+/* 内置时政热点列表（近12个月党政热点/重要会议/重大事件） */
+const SEED_HOTSPOT = [
+  { id: uid(), date: '2025-07-15', title: '中央城市工作会议召开', tag: '党政', c: '2025年7月14日至15日，中央城市工作会议在北京举行，时隔10年党中央再次召开城市工作会议。习近平总书记发表重要讲话，强调城市归根结底是人民的城市，要走出一条中国特色城市现代化道路。' },
+  { id: uid(), date: '2025-09-03', title: '抗战胜利80周年纪念大会', tag: '党政', c: '2025年9月3日，纪念中国人民抗日战争暨世界反法西斯战争胜利80周年大会在北京天安门广场隆重举行。习近平总书记发表重要讲话，强调中国永远是世界的和平力量，中华民族伟大复兴势不可挡。' },
+  { id: uid(), date: '2025-03', title: '深入贯彻中央八项规定精神学习教育', tag: '党政', c: '2025年全国两会后至7月，在全党开展深入贯彻中央八项规定精神学习教育。8月29日习近平总书记作出重要指示，强调党的作风就是党的形象，要锲而不舍落实中央八项规定精神。' },
+  { id: uid(), date: '2025-04-14', title: '习近平东南亚三国访问', tag: '外交', c: '2025年4月14日至18日，国家主席习近平对越南、马来西亚、柬埔寨进行国事访问，推动达成上百项合作成果。此访是2025年中国国家元首首次出访，深化了周边命运共同体建设。' },
+  { id: uid(), date: '2025-09-01', title: '上合组织天津峰会', tag: '外交', c: '2025年9月1日，上海合作组织成员国元首理事会第二十五次会议在天津举行。习近平主席发表《凝聚上合力量 完善全球治理》重要讲话，提出成立上合组织能源、绿色产业、数字经济三大合作平台。' },
+  { id: uid(), date: '2025-10-23', title: '二十届四中全会召开', tag: '会议', c: '2025年10月20日至23日，党的二十届四中全会在北京举行。全会审议通过《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》，指出"十五五"时期是基本实现社会主义现代化夯实基础的关键时期。' },
+  { id: uid(), date: '2025-10-28', title: '十五五规划建议全文发布', tag: '会议', c: '2025年10月28日，《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》全文发布。建议提出建设现代化产业体系、加快高水平科技自立自强、建设强大国内市场等重点任务。' },
+  { id: uid(), date: '2025-12-11', title: '中央经济工作会议部署', tag: '经济', c: '2025年12月10日至11日，中央经济工作会议在北京举行。会议部署"八个坚持"重点任务，继续实施更加积极的财政政策和适度宽松的货币政策，实现"十五五"良好开局。' },
+  { id: uid(), date: '2026-03-05', title: '2026年政府工作报告', tag: '会议', c: '2026年3月5日，十四届全国人大四次会议开幕，李强总理作政府工作报告。报告提出2026年经济增长预期目标为4.5%—5%，赤字率拟按4%左右安排，部署"十五五"开局之年十大政府工作任务。' },
+  { id: uid(), date: '2025-02-23', title: '2025年中央一号文件', tag: '民生', c: '2025年2月23日，中共中央、国务院发布《关于进一步深化农村改革 扎实推进乡村全面振兴的意见》，是党的十八大以来第13个指导"三农"工作的一号文件。' },
+  { id: uid(), date: '2026-02-03', title: '2026年中央一号文件', tag: '民生', c: '2026年2月3日，中共中央、国务院发布《关于锚定农业农村现代化 扎实推进乡村全面振兴的意见》，共六个部分，是党的十八大以来第14个指导"三农"工作的一号文件。' },
+  { id: uid(), date: '2025-01-01', title: '渐进式延迟退休实施', tag: '民生', c: '2025年1月1日起，渐进式延迟法定退休年龄政策正式施行。男职工从60岁逐步延迟至63岁，原55岁女职工延迟至58岁，原50岁女职工延迟至55岁，每四个月延迟一个月。' },
+  { id: uid(), date: '2025-08-26', title: '人工智能+行动意见', tag: '科技', c: '2025年8月，国务院印发《关于深入实施"人工智能+"行动的意见》，推动人工智能与经济社会深度融合，培育发展新质生产力，提出六大重点行动。' },
+  { id: uid(), date: '2025-01', title: 'DeepSeek引领AI突破', tag: '科技', c: '2025年1月，深度求索发布开源推理模型DeepSeek R1，性能媲美OpenAI o1，训练成本仅约560万美元，迅速登顶全球应用商店榜首，标志着中国AI技术从跟跑向并跑领跑转变。' },
+  { id: uid(), date: '2025-09', title: '福建舰电磁弹射成功', tag: '科技', c: '2025年9月，我国首艘电磁弹射型航母福建舰成功完成歼-15T、歼-35、空警-600等舰载机弹射起降试验。福建舰是全球首艘采用常规动力驱动电磁弹射系统的航母。' },
+  { id: uid(), date: '2025-10-31', title: '神舟二十一号发射成功', tag: '科技', c: '2025年10月31日，神舟二十一号载人飞船在酒泉成功发射，航天员乘组进驻中国空间站。任务于2026年5月29日返回，在轨210天刷新单乘组驻留纪录。' },
+  { id: uid(), date: '2026-01-19', title: '神舟二十号返回', tag: '科技', c: '2026年1月19日，神舟二十号飞船返回舱在东风着陆场成功着陆。该飞船于2025年4月24日发射，因疑似遭空间微小碎片撞击推迟返回并留轨开展试验。' },
+  { id: uid(), date: '2026-03-09', title: '嫦娥七号将赴月球南极', tag: '科技', c: '2026年3月9日，全国两会期间确认我国将于2026年发射嫦娥七号探测器，首次造访月球南极地区，开展环境与资源勘查，标志中国探月进入"找水"新阶段。' },
+  { id: uid(), date: '2025-12', title: '新能源汽车产销破1600万', tag: '经济', c: '2025年，我国汽车产销量均突破3400万辆，连续17年稳居全球第一。新能源汽车产销量均超1600万辆，国内新车销量占比突破50%，连续11年保持全球第一。' },
+  { id: uid(), date: '2025-12-11', title: 'APEC中国年深圳启幕', tag: '外交', c: '2025年12月11日至12日，2026年APEC非正式高官会在深圳举行，拉开APEC"中国年"帷幕。APEC领导人非正式会议将于2026年11月在深圳举办。' },
+  { id: uid(), date: '2026-05-14', title: '中美元首北京会晤', tag: '外交', c: '2026年5月14日，习近平主席在北京同来华国事访问的美国总统特朗普举行会谈。两国元首一致同意相互支持办好2026年APEC和G20会议，赞同构建"中美建设性战略关系"定位。' },
+  { id: uid(), date: '2025-09-08', title: '金砖国家领导人线上峰会', tag: '国际', c: '2025年9月8日，习近平主席出席金砖国家领导人线上峰会并发表《团结合作 砥砺前行》重要讲话。习近平强调金砖国家作为全球南方第一方阵，要坚持金砖精神。' },
+  { id: uid(), date: '2026-06-23', title: '金砖安代会在新德里举行', tag: '国际', c: '2026年6月22日至23日，第十六次金砖国家安全事务高级代表会议在印度新德里举行。王毅出席会议，宣布中方明年将接任金砖轮值主席国。' },
+];
+
+/* 中国科学报第1版要闻 */
+const SEED_SCIENEWS = [
+  { id: uid(), date: '2026-01-01', title: '中科院"十四五"改革创新发展纪实', c: '中国科学院回顾"十四五"改革历程：钍基熔盐实验堆建成运行，超导量子计算原型机迭代至105比特"祖冲之三号"，嫦娥六号月球样品研究揭示月球背面演化历史，FAST首次获得纳赫兹引力波关键证据，EAST连续5次刷新稳态高参数等离子体运行世界纪录。' },
+  { id: uid(), date: '2026-01-30', title: '14项成果获中科院杰出科技成就奖', c: '中国科学院颁发杰出科技成就奖，14项成果分获基础研究奖、技术发明奖和科技攻关奖。包括月球晚期演化历史、塑性无机半导体创制、煤基乙醇技术（产能达515万吨/年）、5G/6G射频滤波器衬底技术等。' },
+  { id: uid(), date: '2026-03-05', title: 'FAST捕捉重复快速射电暴法拉第旋转量剧变', c: '"中国天眼"FAST首次捕捉到重复快速射电暴法拉第旋转量剧变，论文发表于《科学》。将发布含15.6万个中性氢星系的迄今世界最大样本库。FAST二期工程规划建设数十台40米口径天线，分辨率将提升约200倍。' },
+  { id: uid(), date: '2026-03-06', title: '2025年全社会研发投入超3.92万亿', c: '2026年政府工作报告总结科技成就：AI、量子科技、生物医药等前沿领域走在世界前列，芯片自主研发取得新突破，天问二号踏上深空探测新征程。2025年全社会研发投入超3.92万亿元，强度达2.8%，基础研究投入比重首次破7%。' },
+  { id: uid(), date: '2026-03-04', title: '人工合成淀粉"降本增效"攻关记', c: '中国科学院天津工业生物技术研究所团队历时十年，从二氧化碳到淀粉的人工合成路径不断优化，实现"降本增效"，为粮食安全和碳中和提供全新技术路径，是生物制造领域的标志性突破。' },
+  { id: uid(), date: '2026-05-26', title: '《中国未来产业科技创新发展报告（2026）》发布', c: '中国科学院科技战略咨询研究院发布蓝皮书，系统描绘通用智能、具身智能、量子信息、生物制造、聚变能源等十二大重点领域创新图景，为前瞻布局未来产业、培育新质生产力提供决策支撑。' },
+  { id: uid(), date: '2026-06-01', title: '第十个全国科技工作者日暨创新争先奖表彰', c: '5月30日，第十个全国科技工作者日主场活动暨第四届全国创新争先奖表彰大会在京举行，万钢出席并讲话。活动以"奋进\'十五五\' 科技谱新篇"为主题，弘扬科学家精神。' },
+  { id: uid(), date: '2026-07-10', title: '科技界代表热议习近平总书记重要讲话', c: '7月8日，国家科学技术奖励大会、两院院士大会、中国科协第十一次全国代表大会在京召开。院士代表围绕原始创新基础研究、科技创新与产业创新深度融合、青年科技人才培育、深化科技评价改革"破四唯"等方面热议习近平总书记重要讲话精神。' },
+  { id: uid(), date: '2026-07-15', title: '中国科协发布2026前沿科学问题', c: '第二十八届中国科协年会发布30个重大科技问题，涵盖Hodge猜想、磁约束核聚变燃烧等离子体、具身自主智能度量、太空计算中心构建技术等。AI技术贯穿三大领域，低空经济、脑科学成为新兴方向。' },
+  { id: uid(), date: '2026-07-22', title: '一系法实现杂交稻不再年年制种', c: '中国水稻研究所王克剑团队在《Vita》发表研究，培育出"一系法"杂交稻概念性品种"一系1号"，克隆效率稳定超99%，首次实现杂交稻"自我复制"。这是袁隆平40年前提出的杂交水稻育种终极目标的里程碑突破，制种成本有望下降90%以上。' },
+  { id: uid(), date: '2026-07-23', title: '科学家首次观测到"系外月亮"', c: '国际研究团队在《自然》发表论文，首次发现罕见三层等级天体系统观测证据，捕捉到疑似宇宙"系外月球"信号。该系统由恒星—褐矮星—卫星构成三级嵌套结构，为搜寻系外卫星开辟新路径。' },
+  { id: uid(), date: '2026-07-27', title: '菲尔兹奖中国"双响"', c: '7月23日，中国青年数学家王虹、邓煜在国际数学家大会上双双获菲尔兹奖，系中国籍数学家首次获奖且同届双获。王虹因解决三维挂谷猜想获奖，是菲尔兹奖90年历史上第三位女性得主；邓煜因偏微分方程和数学物理领域突破获奖。' },
+  { id: uid(), date: '2026-07-27', title: '大科学装置建设全面提速', c: '我国已建成运行超65个大科学装置，FAST发现1284颗脉冲星远超国际同类总和，广东强流重离子加速器装置通过工艺验收进入试运行，北京怀柔第四代高能同步辐射光源自2025年底试运行已支撑超400组用户实验。全社会研发投入从2012年1万亿增至2025年近4万亿。' },
+  { id: uid(), date: '2026-07-29', title: '哥德巴赫猜想研究获一等奖回顾', c: '国家自然科学奖70周年之际，回顾1982年一等奖"哥德巴赫猜想"研究。华罗庚1953年设研讨班，王元证明"3+4""2+3"，潘承洞推至"1+5""1+4"，陈景润1966年证明"1+2"并命名为"陈氏定理"，被誉为筛法理论的光辉顶点。' },
+  { id: uid(), date: '2026-07-30', title: '青藏高原地球系统模型1.0版发布', c: '中国科学院青藏高原研究所与清华大学联合发布青藏高原气候系统模型（TPCSM），改善以往降水偏多和气温偏低等问题。标志青藏高原地球系统模型研发从区域气候模拟迈向多圈层地球系统模拟，为"亚洲水塔"变化预测提供支撑。' },
+];
+
+/* ---------- 初始化数据 ---------- */
+function initData() {
+  DB.load();
+  const d = DB.data;
+  let needSave = false;
+  // 注入种子题目
+  for (const mk in SEED_QUESTIONS) {
+    if (!d.questions[mk] || d.questions[mk].length === 0) {
+      d.questions[mk] = SEED_QUESTIONS[mk].map(q => ({ id: uid(), ...q, done: false, correct: null, ts: null }));
+      needSave = true;
+    }
+  }
+  if (!d.notes.common || d.notes.common.length === 0) {
+    d.notes.common = SEED_NOTES.common.slice();
+    needSave = true;
+  }
+  if (!d.hotspot || d.hotspot.length === 0) {
+    d.hotspot = SEED_HOTSPOT.slice();
+    needSave = true;
+  }
+  if (!d.sciNews || d.sciNews.length === 0) {
+    d.sciNews = SEED_SCIENEWS.slice();
+    needSave = true;
+  }
+  if (needSave) DB.save();
+}
+
+/* ============================================================
+   实时抓取模块（打开时自动刷新）
+   通过 corsproxy.io 代理抓取人民网时政 RSS + 科学网首页
+   ============================================================ */
+const PROXY = 'https://corsproxy.io/?url=';
+const Fetcher = {
+  // 记录上次更新时间，避免频繁请求
+  lastUpdateKey: 'kaogong_last_fetch',
+  shouldUpdate() {
+    try {
+      const last = localStorage.getItem(this.lastUpdateKey);
+      if (!last) return true;
+      // 距离上次更新超过 6 小时才再次更新
+      return Date.now() - parseInt(last) > 6 * 3600 * 1000;
+    } catch(e) { return true; }
+  },
+  markUpdated() {
+    try { localStorage.setItem(this.lastUpdateKey, String(Date.now())); } catch(e) {}
+  },
+  async fetchText(url, timeoutMs = 12000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const r = await fetch(PROXY + encodeURIComponent(url), { signal: ctrl.signal });
+      return await r.text();
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+  // 抓取人民网时政 RSS
+  async fetchPeoplePolitics() {
+    const xml = await this.fetchText('http://www.people.com.cn/rss/politics.xml');
+    const doc = new DOMParser().parseFromString(xml, 'text/xml');
+    const items = Array.from(doc.querySelectorAll('item')).slice(0, 20);
+    return items.map(it => {
+      const title = it.querySelector('title')?.textContent?.trim() || '';
+      const date = it.querySelector('pubDate')?.textContent?.trim() || '';
+      const desc = (it.querySelector('description')?.textContent || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 150);
+      return { id: uid(), date, title, tag: '党政', c: desc };
+    }).filter(x => x.title && x.c);
+  },
+  // 抓取科学网首页要闻
+  async fetchSciNews() {
+    const html = await this.fetchText('https://news.sciencenet.cn/');
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const seen = new Set();
+    const results = [];
+    const links = Array.from(doc.querySelectorAll('a'));
+    for (const a of links) {
+      const href = a.href || '';
+      const title = a.textContent.trim();
+      // 匹配 /htmlnews/2026/7/xxx.shtm 格式，提取日期
+      const m = href.match(/htmlnews\/(\d{4})\/(\d{1,2})\/(\d+)\.shtm/);
+      if (!m || title.length < 8 || seen.has(title)) continue;
+      seen.add(title);
+      const date = `${m[1]}-${m[2].padStart(2,'0')}-${('00')}`;
+      results.push({
+        id: uid(),
+        date,
+        title: title.slice(0, 60),
+        c: '中国科学报第1版要闻：' + title
+      });
+      if (results.length >= 20) break;
+    }
+    return results;
+  },
+  // 去重合并：新条目插入顶部，按标题去重
+  mergeItems(oldList, newItems) {
+    const existing = new Set(oldList.map(x => x.title));
+    const fresh = newItems.filter(x => !existing.has(x.title));
+    return fresh.concat(oldList).slice(0, 60); // 保留最多60条
+  },
+  // 主入口：自动更新
+  async autoUpdate(onDone) {
+    if (!this.shouldUpdate()) { onDone && onDone({ skipped: true }); return; }
+    let updated = { politics: 0, sci: 0 };
+    try {
+      const [politics, sci] = await Promise.allSettled([
+        this.fetchPeoplePolitics(),
+        this.fetchSciNews()
+      ]);
+      if (politics.status === 'fulfilled' && politics.value.length > 0) {
+        const before = DB.data.hotspot.length;
+        DB.data.hotspot = this.mergeItems(DB.data.hotspot || [], politics.value);
+        updated.politics = DB.data.hotspot.length - before;
+      }
+      if (sci.status === 'fulfilled' && sci.value.length > 0) {
+        const before = DB.data.sciNews.length;
+        DB.data.sciNews = this.mergeItems(DB.data.sciNews || [], sci.value);
+        updated.sci = DB.data.sciNews.length - before;
+      }
+      if (updated.politics > 0 || updated.sci > 0) {
+        DB.save();
+      }
+      this.markUpdated();
+    } catch(e) {
+      console.warn('[autoUpdate] failed', e);
+    }
+    onDone && onDone(updated);
+  }
+};
+
+/* ---------- 统计辅助 ---------- */
+const Stats = {
+  // 今日某模块做题数
+  todayDone(mk) {
+    const t = todayStr();
+    return (DB.data.records[t] && DB.data.records[t][mk] && DB.data.records[t][mk].done) || 0;
+  },
+  todayCorrect(mk) {
+    const t = todayStr();
+    return (DB.data.records[t] && DB.data.records[t][mk] && DB.data.records[t][mk].correct) || 0;
+  },
+  // 今日全部做题数
+  todayTotalDone() {
+    return MODULES.reduce((s, m) => s + this.todayDone(m.key), 0);
+  },
+  todayTotalCorrect() {
+    return MODULES.reduce((s, m) => s + this.todayCorrect(m.key), 0);
+  },
+  todayRate() {
+    const t = this.todayTotalDone();
+    return t > 0 ? Math.round(this.todayTotalCorrect() / t * 100) : 0;
+  },
+  // 某模块累计做题数
+  moduleTotal(mk) {
+    let n = 0;
+    for (const date in DB.data.records) {
+      if (DB.data.records[date][mk]) n += DB.data.records[date][mk].done;
+    }
+    return n;
+  },
+  moduleWrong(mk) {
+    return (DB.data.wrongs[mk] || []).length;
+  },
+  moduleRate(mk) {
+    let done = 0, corr = 0;
+    for (const date in DB.data.records) {
+      if (DB.data.records[date][mk]) {
+        done += DB.data.records[date][mk].done;
+        corr += DB.data.records[date][mk].correct;
+      }
+    }
+    return done > 0 ? Math.round(corr / done * 100) : 0;
+  },
+  // 连续打卡天数
+  streak() {
+    let s = 0;
+    let d = new Date();
+    while (true) {
+      const ds = fmtDate(d);
+      if (DB.data.checkins[ds]) {
+        s++;
+        d.setDate(d.getDate() - 1);
+      } else {
+        // 今天还没打卡也算连续（从昨天开始往前数）
+        if (s === 0 && ds === todayStr()) {
+          d.setDate(d.getDate() - 1);
+          continue;
+        }
+        break;
+      }
+    }
+    return s;
+  },
+  // 近7日学习时长
+  last7Study() {
+    const arr = [];
+    for (let i = 6; i >= 0; i--) {
+      const ds = daysAgo(i);
+      arr.push({ date: ds, hours: DB.data.studyTime[ds] || 0 });
+    }
+    return arr;
+  },
+  // 近7日做题数与正确数
+  last7Records() {
+    const arr = [];
+    for (let i = 6; i >= 0; i--) {
+      const ds = daysAgo(i);
+      const rec = DB.data.records[ds] || {};
+      let done = 0, corr = 0;
+      for (const mk in rec) { done += rec[mk].done; corr += rec[mk].correct; }
+      arr.push({ date: ds, done, correct: corr });
+    }
+    return arr;
+  },
+  // 今日计划完成情况
+  todayPlans() {
+    return DB.data.plans[todayStr()] || [];
+  },
+  todayPlanProgress() {
+    const p = this.todayPlans();
+    if (p.length === 0) return { done: 0, total: 0, rate: 0 };
+    const done = p.filter(x => x.done).length;
+    return { done, total: p.length, rate: Math.round(done / p.length * 100) };
+  }
+};
+
+/* ---------- 记录做题结果 ---------- */
+function recordAnswer(mk, isCorrect) {
+  const t = todayStr();
+  if (!DB.data.records[t]) DB.data.records[t] = {};
+  if (!DB.data.records[t][mk]) DB.data.records[t][mk] = { done: 0, correct: 0 };
+  DB.data.records[t][mk].done++;
+  if (isCorrect) DB.data.records[t][mk].correct++;
+  DB.save();
+}
+
+/* ---------- 路由 ---------- */
+const ROUTES = {
+  home: renderHome,
+  common: () => renderSubject('common'),
+  hotspot: renderHotspot,
+  speech: () => renderSubject('speech'),
+  reasoning: () => renderSubject('reasoning'),
+  quantity: () => renderSubject('quantity'),
+  data: () => renderSubject('data'),
+  plan: renderPlan,
+  wrong: renderWrong,
+};
+
+function navigate(route) {
+  const fn = ROUTES[route];
+  if (!fn) return;
+  // 高亮菜单
+  $$('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.route === route));
+  // 渲染
+  const main = $('#main');
+  main.style.opacity = '0';
+  setTimeout(() => {
+    fn();
+    main.style.opacity = '1';
+  }, 120);
+  // 首页标题日期更新
+  updateTopBar(route);
+}
+
+function updateTopBar(route) {
+  const m = MODULES.find(x => x.key === route);
+  let title = '首页总览';
+  if (m) title = m.name;
+  else if (route === 'plan') title = '每日计划';
+  else if (route === 'wrong') title = '错题记录';
+  $('#pageTitle').textContent = title;
+  const d = new Date();
+  const week = ['日','一','二','三','四','五','六'][d.getDay()];
+  $('#pageDate').textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${week}`;
+}
+
+/* ============================================================
+   渲染函数
+   ============================================================ */
+
+/* ---------- 首页总览 ---------- */
+function renderHome() {
+  const main = $('#main');
+  const user = DB.data.user;
+  const plan = Stats.todayPlanProgress();
+  const study7 = Stats.last7Study();
+  const maxH = Math.max(1, ...study7.map(x => x.hours));
+
+  const cards6 = MODULES.map(m => {
+    const done = Stats.todayDone(m.key);
+    const rate = done > 0 ? Math.round(Stats.todayCorrect(m.key) / done * 100) : 0;
+    return `
+      <div class="mod-card" onclick="navigate('${m.key}')">
+        <div class="mod-card-icon">${m.icon}</div>
+        <div class="mod-card-name">${m.name}</div>
+        <div class="mod-card-stat">
+          <span>今日 <b>${done}</b> 题</span>
+          <span class="rate">正确率 <b>${rate}%</b></span>
+        </div>
+        <div class="mod-card-bar"><i style="width:${rate}%"></i></div>
+      </div>`;
+  }).join('');
+
+  main.innerHTML = `
+    <div class="home-hero">
+      <div class="hero-left">
+        <div class="hero-hi">你好，${user.name} 👋</div>
+        <div class="hero-date" id="pageDate"></div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card pink">
+          <div class="hero-card-label">今日做题总数</div>
+          <div class="hero-card-val">${Stats.todayTotalDone()}<span>题</span></div>
+        </div>
+        <div class="hero-card rose">
+          <div class="hero-card-label">今日正确率</div>
+          <div class="hero-card-val">${Stats.todayRate()}<span>%</span></div>
+        </div>
+        <div class="hero-card peach">
+          <div class="hero-card-label">连续打卡天数</div>
+          <div class="hero-card-val">${Stats.streak()}<span>天</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>六大模块概览</div>
+      <div class="mod-grid">${cards6}</div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>今日计划完成情况</div>
+      <div class="plan-progress-box">
+        <div class="pp-head">
+          <span>当前计划：${plan.total === 0 ? '暂无计划，去添加吧～' : `已完成 ${plan.done}/${plan.total} 项`}</span>
+          <span class="pp-rate">${plan.rate}%</span>
+        </div>
+        <div class="pp-bar"><i style="width:${plan.rate}%"></i></div>
+        <div class="pp-go" onclick="navigate('plan')">前往每日计划 →</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>近7日学习时长</div>
+      <div class="chart-box" id="studyChart"></div>
+    </section>
+  `;
+  updateTopBar('home');
+  drawStudyChart(study7, maxH);
+}
+
+/* 折线图：用 SVG 绘制 */
+function drawStudyChart(data, maxH) {
+  const el = $('#studyChart');
+  if (!el) return;
+  const W = 640, H = 220, pad = 36;
+  const innerW = W - pad * 2, innerH = H - pad * 2;
+  const step = innerW / Math.max(1, data.length - 1);
+  const pts = data.map((d, i) => {
+    const x = pad + i * step;
+    const y = pad + innerH - (d.hours / maxH) * innerH;
+    return { x, y, ...d };
+  });
+  const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+  const area = `M ${pts[0].x} ${pad + innerH} L ` + pts.map(p => `${p.x} ${p.y}`).join(' L ') + ` L ${pts[pts.length-1].x} ${pad + innerH} Z`;
+  const labels = data.map((d, i) => {
+    const ds = d.date.slice(5);
+    return `<text x="${pts[i].x}" y="${H - 8}" text-anchor="middle" class="chart-x">${ds}</text>`;
+  }).join('');
+  const dots = pts.map(p => `
+    <circle cx="${p.x}" cy="${p.y}" r="4" class="chart-dot"/>
+    <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" class="chart-y">${p.hours}h</text>
+  `).join('');
+  // 网格线
+  const grids = [0, 0.25, 0.5, 0.75, 1].map(g => {
+    const y = pad + innerH - g * innerH;
+    const v = (maxH * g).toFixed(1);
+    return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" class="chart-grid"/>
+            <text x="${pad-6}" y="${y+4}" text-anchor="end" class="chart-y">${v}</text>`;
+  }).join('');
+
+  el.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
+      ${grids}
+      <path d="${area}" class="chart-area"/>
+      <path d="${path}" class="chart-line"/>
+      ${dots}
+      ${labels}
+    </svg>`;
+}
+
+/* ---------- 通用科目页（常识判断/言语/判断/数量/资料） ---------- */
+function renderSubject(mk) {
+  const m = moduleMap[mk];
+  const main = $('#main');
+  const questions = DB.data.questions[mk] || [];
+  const todayDone = Stats.todayDone(mk);
+  const todayRate = todayDone > 0 ? Math.round(Stats.todayCorrect(mk) / todayDone * 100) : 0;
+  const total = Stats.moduleTotal(mk);
+  const wrong = (DB.data.wrongs[mk] || []).length;
+
+  // 常识判断需分类题库 + 速记；其他科目分类题库（用cat分组）
+  const cats = {};
+  questions.forEach(q => {
+    if (!cats[q.cat]) cats[q.cat] = [];
+    cats[q.cat].push(q);
+  });
+  const catNames = Object.keys(cats);
+
+  const catCards = catNames.map((c, idx) => `
+    <div class="cat-card" id="cat-${mk}-${idx}" onclick="toggleCat('${mk}','${idx}')">
+      <div class="cat-card-head">
+        <span class="cat-card-name">${c}</span>
+        <span class="cat-card-count">${cats[c].length} 题</span>
+      </div>
+      <div class="cat-card-body" id="cat-body-${mk}-${idx}" style="display:none;">
+        ${cats[c].map(q => renderQuestionCard(q, mk)).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // 速记板块（仅常识判断）
+  const notesBlock = (mk === 'common') ? `
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>每日常识速记
+        <button class="btn-mini" onclick="addNote()">＋ 新增词条</button>
+      </div>
+      <div class="note-box" id="noteBox">
+        ${renderNoteList()}
+      </div>
+    </section>` : '';
+
+  main.innerHTML = `
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">今日刷题量</div><div class="stat-val">${todayDone}<span>题</span></div></div>
+      <div class="stat-card"><div class="stat-label">今日正确率</div><div class="stat-val">${todayRate}<span>%</span></div></div>
+      <div class="stat-card"><div class="stat-label">累计做题数</div><div class="stat-val">${total}<span>题</span></div></div>
+      <div class="stat-card"><div class="stat-label">错题数</div><div class="stat-val">${wrong}<span>题</span></div></div>
+    </div>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>${m.name}专项题库
+        <button class="btn-mini" onclick="uploadQuestionDialog('${mk}')">＋ 上传题库</button>
+        <span class="block-hint">长按题目可加入错题本</span>
+      </div>
+      <div class="cat-grid">${catCards}</div>
+    </section>
+
+    ${notesBlock}
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>${m.name}错题本
+        <span class="block-hint">共 ${wrong} 题</span>
+      </div>
+      <div class="wrong-box" id="wrongBox-${mk}">
+        ${renderWrongList(mk)}
+      </div>
+    </section>
+  `;
+  updateTopBar(mk);
+  // 绑定长按
+  bindLongPress(mk);
+}
+
+function renderQuestionCard(q, mk) {
+  return `
+    <div class="q-card ${q.done ? (q.correct ? 'right' : 'wrong') : ''}" data-qid="${q.id}" data-mk="${mk}">
+      <div class="q-title">${q.q}</div>
+      <div class="q-opts">
+        ${q.opts.map((o, i) => `
+          <button class="q-opt ${q.done ? (i === q.ans ? 'ans' : (i === q.sel ? 'sel-wrong' : '')) : ''}"
+                  onclick="answerQ('${mk}','${q.id}',${i})">${String.fromCharCode(65+i)}. ${o}</button>
+        `).join('')}
+      </div>
+      <div class="q-exp ${q.done ? 'show' : ''}">
+        <b>解析：</b>${q.exp}
+        ${q.done && !q.correct ? '<span class="q-wrong-tag">已加入错题本</span>' : ''}
+      </div>
+    </div>`;
+}
+
+function toggleCat(mk, idx) {
+  const body = $(`#cat-body-${mk}-${idx}`);
+  const card = $(`#cat-${mk}-${idx}`);
+  if (body.style.display === 'none') {
+    body.style.display = 'block';
+    card.classList.add('open');
+  } else {
+    body.style.display = 'none';
+    card.classList.remove('open');
+  }
+}
+
+function answerQ(mk, qid, selIdx) {
+  const q = (DB.data.questions[mk] || []).find(x => x.id === qid);
+  if (!q || q.done) return;
+  const isCorrect = selIdx === q.ans;
+  q.done = true;
+  q.correct = isCorrect;
+  q.sel = selIdx;
+  q.ts = Date.now();
+  recordAnswer(mk, isCorrect);
+  // 错题加入错题本
+  if (!isCorrect) {
+    DB.data.wrongs[mk] = DB.data.wrongs[mk] || [];
+    DB.data.wrongs[mk].unshift({
+      id: uid(), qid: q.id, q: q.q, opts: q.opts, ans: q.ans, sel: selIdx,
+      exp: q.exp, cat: q.cat, ts: Date.now()
+    });
+  }
+  DB.save();
+  // 重新渲染当前页
+  renderSubject(mk);
+}
+
+/* 长按加入错题本（手动加入） */
+function bindLongPress(mk) {
+  $$('.q-card').forEach(card => {
+    let timer = null;
+    const start = (e) => {
+      timer = setTimeout(() => {
+        const qid = card.dataset.qid;
+        const mk2 = card.dataset.mk;
+        manualAddWrong(mk2, qid);
+      }, 600);
+    };
+    const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    card.addEventListener('touchstart', start, { passive: true });
+    card.addEventListener('touchend', cancel);
+    card.addEventListener('touchmove', cancel, { passive: true });
+    card.addEventListener('mousedown', start);
+    card.addEventListener('mouseup', cancel);
+    card.addEventListener('mouseleave', cancel);
+  });
+}
+
+function manualAddWrong(mk, qid) {
+  const q = (DB.data.questions[mk] || []).find(x => x.id === qid);
+  if (!q) return;
+  DB.data.wrongs[mk] = DB.data.wrongs[mk] || [];
+  if (DB.data.wrongs[mk].some(w => w.qid === qid)) {
+    toast('该题已在错题本中');
+    return;
+  }
+  DB.data.wrongs[mk].unshift({
+    id: uid(), qid: q.id, q: q.q, opts: q.opts, ans: q.ans, sel: -1,
+    exp: q.exp, cat: q.cat, ts: Date.now(), manual: true
+  });
+  DB.save();
+  toast('已加入错题本');
+  // 更新错题本区
+  const box = $(`#wrongBox-${mk}`);
+  if (box) box.innerHTML = renderWrongList(mk);
+}
+
+function renderWrongList(mk) {
+  const list = DB.data.wrongs[mk] || [];
+  if (list.length === 0) return `<div class="empty">暂无错题，继续保持～</div>`;
+  // 按分类分组
+  const byCat = {};
+  list.forEach(w => {
+    if (!byCat[w.cat]) byCat[w.cat] = [];
+    byCat[w.cat].push(w);
+  });
+  return Object.entries(byCat).map(([cat, arr]) => `
+    <div class="wrong-cat">
+      <div class="wrong-cat-title">${cat} <span>${arr.length}题</span></div>
+      ${arr.map(w => `
+        <div class="wrong-item">
+          <div class="wrong-q">${w.q}</div>
+          <div class="wrong-opts">
+            ${w.opts.map((o, i) => `
+              <span class="wopt ${i === w.ans ? 'ans' : (i === w.sel ? 'sel' : '')}">${String.fromCharCode(65+i)}. ${o}</span>
+            `).join('')}
+          </div>
+          <div class="wrong-exp"><b>解析：</b>${w.exp}</div>
+          <button class="btn-mini danger" onclick="removeWrong('${mk}','${w.id}')">移除</button>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function removeWrong(mk, wid) {
+  DB.data.wrongs[mk] = (DB.data.wrongs[mk] || []).filter(w => w.id !== wid);
+  DB.save();
+  const box = $(`#wrongBox-${mk}`);
+  if (box) box.innerHTML = renderWrongList(mk);
+  toast('已移除');
+}
+
+/* ---------- 常识速记 ---------- */
+function renderNoteList() {
+  const list = DB.data.notes.common || [];
+  if (list.length === 0) return `<div class="empty">暂无词条，点击右上角新增</div>`;
+  return list.map(n => `
+    <div class="note-item">
+      <div class="note-t">${n.t}</div>
+      <div class="note-c">${n.c}</div>
+      <div class="note-ops">
+        <button class="btn-mini" onclick="delNote('${n.id}')">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addNote() {
+  const t = prompt('词条标题：');
+  if (!t) return;
+  const c = prompt('词条内容：');
+  if (!c) return;
+  DB.data.notes.common = DB.data.notes.common || [];
+  DB.data.notes.common.push({ id: uid(), t, c });
+  DB.save();
+  $('#noteBox').innerHTML = renderNoteList();
+  toast('已新增');
+}
+
+function delNote(id) {
+  DB.data.notes.common = (DB.data.notes.common || []).filter(n => n.id !== id);
+  DB.save();
+  $('#noteBox').innerHTML = renderNoteList();
+}
+
+/* ---------- 时政热点 ---------- */
+function renderHotspot() {
+  const main = $('#main');
+  const todayDone = Stats.todayDone('hotspot');
+  const total = Stats.moduleTotal('hotspot');
+  const wrong = (DB.data.wrongs['hotspot'] || []).length;
+  const list = DB.data.hotspot || [];
+  const sciList = DB.data.sciNews || [];
+  const questions = DB.data.questions['hotspot'] || [];
+
+  // 按标签分组统计
+  const tags = {};
+  list.forEach(h => { tags[h.tag] = (tags[h.tag] || 0) + 1; });
+
+  main.innerHTML = `
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">今日刷题量</div><div class="stat-val">${todayDone}<span>题</span></div></div>
+      <div class="stat-card"><div class="stat-label">累计做题数</div><div class="stat-val">${total}<span>题</span></div></div>
+      <div class="stat-card"><div class="stat-label">时政条目</div><div class="stat-val">${list.length}<span>条</span></div></div>
+      <div class="stat-card"><div class="stat-label">科学报要闻</div><div class="stat-val">${sciList.length}<span>条</span></div></div>
+    </div>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>党政时政热点（近12个月）
+        <button class="btn-mini" onclick="refreshHotspot()">🔄 刷新</button>
+        <button class="btn-mini" onclick="addHotspot()">＋ 新增</button>
+      </div>
+      <div class="hs-filter" id="hsFilter">
+        <button class="hftab active" data-t="all" onclick="filterHotspot('all')">全部 ${list.length}</button>
+        ${Object.entries(tags).map(([t, n]) => `<button class="hftab" data-t="${t}" onclick="filterHotspot('${t}')">${t} ${n}</button>`).join('')}
+      </div>
+      <div class="hotspot-list" id="hsList">
+        ${renderHotspotList(list)}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>中国科学报 · 第1版要闻
+        <button class="btn-mini" onclick="addSciNews()">＋ 新增</button>
+      </div>
+      <div class="hotspot-list">
+        ${sciList.map(h => `
+          <div class="hotspot-item sci">
+            <div class="hs-head">
+              <span class="hs-tag sci">科学要闻</span>
+              <span class="hs-title">${h.title}</span>
+              <span class="hs-date">${h.date}</span>
+            </div>
+            <div class="hs-c">${h.c}</div>
+            <button class="btn-mini danger" onclick="delSciNews('${h.id}')">删除</button>
+          </div>
+        `).join('') || '<div class="empty">暂无要闻</div>'}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>时政配套练习
+        <button class="btn-mini" onclick="uploadQuestionDialog('hotspot')">＋ 上传题库</button>
+      </div>
+      <div class="q-list">
+        ${questions.map(q => renderQuestionCard(q, 'hotspot')).join('') || '<div class="empty">暂无题目，点击右上角上传题库</div>'}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>时政错题本 <span class="block-hint">共 ${wrong} 题</span></div>
+      <div class="wrong-box" id="wrongBox-hotspot">${renderWrongList('hotspot')}</div>
+    </section>
+  `;
+  updateTopBar('hotspot');
+  bindLongPress('hotspot');
+}
+
+function renderHotspotList(list, filter) {
+  const arr = filter && filter !== 'all' ? list.filter(h => h.tag === filter) : list;
+  if (arr.length === 0) return '<div class="empty">暂无热点</div>';
+  return arr.map(h => `
+    <div class="hotspot-item">
+      <div class="hs-head">
+        <span class="hs-tag">${h.tag}</span>
+        <span class="hs-title">${h.title}</span>
+        <span class="hs-date">${h.date}</span>
+      </div>
+      <div class="hs-c">${h.c}</div>
+      <button class="btn-mini danger" onclick="delHotspot('${h.id}')">删除</button>
+    </div>
+  `).join('');
+}
+
+function filterHotspot(t) {
+  $$('.hftab').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+  $('#hsList').innerHTML = renderHotspotList(DB.data.hotspot || [], t);
+}
+
+function addHotspot() {
+  const title = prompt('标题：');
+  if (!title) return;
+  const tag = prompt('标签（党政/会议/科技/外交/经济/民生/国际）：') || '综合';
+  const c = prompt('内容：');
+  if (!c) return;
+  const d = new Date();
+  DB.data.hotspot.unshift({ id: uid(), date: `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`, title, tag, c });
+  DB.save();
+  renderHotspot();
+  toast('已新增');
+}
+
+function delHotspot(id) {
+  DB.data.hotspot = DB.data.hotspot.filter(h => h.id !== id);
+  DB.save();
+  renderHotspot();
+}
+
+function addSciNews() {
+  const title = prompt('标题：');
+  if (!title) return;
+  const c = prompt('内容：');
+  if (!c) return;
+  const date = prompt('日期（YYYY-MM-DD，可留空）：') || todayStr();
+  DB.data.sciNews.unshift({ id: uid(), date, title, c });
+  DB.save();
+  renderHotspot();
+  toast('已新增');
+}
+
+function delSciNews(id) {
+  DB.data.sciNews = DB.data.sciNews.filter(h => h.id !== id);
+  DB.save();
+  renderHotspot();
+}
+
+/* ---------- 上传题库（通用） ---------- */
+function uploadQuestionDialog(mk) {
+  const m = moduleMap[mk];
+  const html = `
+    <div style="padding:18px;">
+      <h3 style="margin-bottom:8px;color:var(--pink-600);">📚 上传题库 — ${m.name}</h3>
+      <p style="font-size:12px;color:var(--text-3);margin-bottom:14px;line-height:1.7;">
+        支持两种格式：<br>
+        <b>格式1 JSON数组</b>：每题含 cat(分类)、q(题干)、opts(4个选项数组)、ans(正确答案索引0-3)、exp(解析)<br>
+        示例：<code style="background:#fff;padding:2px 6px;border-radius:4px;font-size:11px;">[{"cat":"法律常识","q":"题目?","opts":["A","B","C","D"],"ans":0,"exp":"解析"}]</code><br>
+        <b>格式2 文本</b>：每题用空行分隔，格式如下：<br>
+        <code style="background:#fff;padding:2px 6px;border-radius:4px;font-size:11px;display:block;margin-top:4px;">分类:法律常识<br>题目:我国宪法规定...?<br>A.选项1<br>B.选项2<br>C.选项3<br>D.选项4<br>答案:A<br>解析:...</code>
+      </p>
+      <textarea id="uploadArea" style="width:100%;min-height:200px;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12px;font-family:monospace;outline:none;" placeholder="在此粘贴题目内容..."></textarea>
+      <div style="display:flex;gap:10px;margin-top:12px;justify-content:flex-end;">
+        <button class="btn-ghost" onclick="closeUpload()">取消</button>
+        <button class="btn-primary" onclick="doUpload('${mk}')">导入</button>
+      </div>
+    </div>`;
+  showModal(html);
+}
+
+function doUpload(mk) {
+  const text = $('#uploadArea').value.trim();
+  if (!text) { toast('请粘贴题目内容'); return; }
+  let questions = [];
+  try {
+    // 尝试 JSON 解析
+    const arr = JSON.parse(text);
+    if (Array.isArray(arr)) {
+      questions = arr.map(q => ({
+        id: uid(),
+        cat: q.cat || '未分类',
+        q: q.q || q.question || '',
+        opts: Array.isArray(q.opts) ? q.opts : (q.options || []),
+        ans: typeof q.ans === 'number' ? q.ans : (typeof q.answer === 'number' ? q.answer : 0),
+        exp: q.exp || q.explanation || '',
+        done: false, correct: null, ts: null
+      })).filter(q => q.q && q.opts.length >= 2);
+    }
+  } catch(e) {
+    // 不是 JSON，尝试文本格式解析
+    questions = parseTextQuestions(text);
+  }
+  if (questions.length === 0) { toast('未解析到有效题目，请检查格式'); return; }
+  DB.data.questions[mk] = DB.data.questions[mk] || [];
+  DB.data.questions[mk] = questions.concat(DB.data.questions[mk]);
+  DB.save();
+  closeModal();
+  toast(`成功导入 ${questions.length} 题`);
+  // 重新渲染当前页
+  if (mk === 'hotspot') renderHotspot();
+  else renderSubject(mk);
+}
+
+function parseTextQuestions(text) {
+  const blocks = text.split(/\n\s*\n/).filter(b => b.trim());
+  const qs = [];
+  for (const block of blocks) {
+    const lines = block.split('\n').map(l => l.trim()).filter(l => l);
+    let cat = '未分类', q = '', ans = 0, exp = '';
+    const opts = [];
+    for (const line of lines) {
+      const low = line.toLowerCase();
+      if (line.startsWith('分类') || line.startsWith('类别')) {
+        cat = line.split(/[:：]/)[1]?.trim() || cat;
+      } else if (line.startsWith('题目') || line.startsWith('题干')) {
+        q = line.split(/[:：]/).slice(1).join(':').trim();
+      } else if (/^[A-D][.、．)]/.test(line)) {
+        opts.push(line.replace(/^[A-D][.、．)\s]+/, ''));
+      } else if (line.startsWith('答案')) {
+        const a = line.split(/[:：]/)[1]?.trim().toUpperCase() || '';
+        ans = ['A','B','C','D'].indexOf(a[0]);
+        if (ans < 0) ans = 0;
+      } else if (line.startsWith('解析')) {
+        exp = line.split(/[:：]/).slice(1).join(':').trim();
+      } else if (!q) {
+        q = line;
+      }
+    }
+    if (q && opts.length >= 2) {
+      qs.push({ id: uid(), cat, q, opts, ans, exp, done: false, correct: null, ts: null });
+    }
+  }
+  return qs;
+}
+
+/* ---------- 模态框 ---------- */
+function showModal(html) {
+  let mask = $('#modalMask');
+  if (!mask) {
+    mask = document.createElement('div');
+    mask.id = 'modalMask';
+    mask.className = 'modal-mask';
+    document.body.appendChild(mask);
+  }
+  mask.innerHTML = `<div class="modal-box">${html}</div>`;
+  mask.style.display = 'flex';
+}
+function closeModal() {
+  const mask = $('#modalMask');
+  if (mask) mask.style.display = 'none';
+}
+
+/* ---------- 每日计划 ---------- */
+function renderPlan() {
+  const main = $('#main');
+  const plans = Stats.todayPlans();
+  const planProg = Stats.todayPlanProgress();
+  const totalDone = Stats.todayTotalDone();
+  const rate = Stats.todayRate();
+  const records7 = Stats.last7Records();
+  const maxD = Math.max(1, ...records7.map(x => Math.max(x.done, x.correct)));
+
+  // 按模块统计今日
+  const modStats = MODULES.map(m => {
+    const d = Stats.todayDone(m.key);
+    const c = Stats.todayCorrect(m.key);
+    const r = d > 0 ? Math.round(c / d * 100) : 0;
+    return { ...m, d, c, r };
+  });
+
+  main.innerHTML = `
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>1. 添加学习计划</div>
+      <div class="plan-add">
+        <input type="text" id="planContent" placeholder="输入计划内容，如：刷50道常识题" class="input"/>
+        <select id="planModule" class="select">
+          ${MODULES.map(m => `<option value="${m.key}">${m.icon} ${m.name}</option>`).join('')}
+        </select>
+        <input type="number" id="planCount" placeholder="题量" class="input small" min="1"/>
+        <button class="btn-primary" onclick="addPlan()">添加计划</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>2. 今日计划表 <span class="block-hint">${planProg.done}/${planProg.total} 已完成</span></div>
+      <div class="plan-list">
+        ${plans.length === 0 ? '<div class="empty">今日还没有计划，快去添加吧～</div>' :
+          plans.map((p, i) => `
+            <div class="plan-item ${p.done ? 'done' : ''}">
+              <label class="check">
+                <input type="checkbox" ${p.done ? 'checked' : ''} onchange="togglePlan(${i})"/>
+                <span></span>
+              </label>
+              <div class="plan-item-main">
+                <div class="plan-item-content">${p.content}</div>
+                <div class="plan-item-meta">
+                  <span class="pm-mod">${moduleMap[p.module].icon} ${moduleMap[p.module].name}</span>
+                  <span class="pm-count">${p.count} 题</span>
+                </div>
+              </div>
+              <button class="btn-mini danger" onclick="delPlan(${i})">删除</button>
+            </div>
+          `).join('')}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>3. 今日做题统计</div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-label">总做题数</div><div class="stat-val">${totalDone}<span>题</span></div></div>
+        <div class="stat-card"><div class="stat-label">正确率</div><div class="stat-val">${rate}<span>%</span></div></div>
+        <div class="stat-card"><div class="stat-label">计划完成项</div><div class="stat-val">${planProg.done}<span>/${planProg.total}</span></div></div>
+        <div class="stat-card"><div class="stat-label">完成进度</div><div class="stat-val">${planProg.rate}<span>%</span></div></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>4. 按模块做题统计</div>
+      <div class="mod-stat-table">
+        <div class="mst-row head">
+          <span>模块</span><span>做题数</span><span>正确数</span><span>正确率</span>
+        </div>
+        ${modStats.map(m => `
+          <div class="mst-row">
+            <span>${m.icon} ${m.name}</span>
+            <span>${m.d}</span>
+            <span>${m.c}</span>
+            <span><b>${m.r}%</b></span>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>5. 趋势折线图 <span class="block-hint">近7日做题数 / 正确数</span></div>
+      <div class="chart-box" id="trendChart"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>6. 打卡日历</div>
+      <div class="checkin-box">
+        <div class="cal-head">
+          <button class="cal-nav" onclick="changeCalMonth(-1)">‹</button>
+          <span id="calTitle"></span>
+          <button class="cal-nav" onclick="changeCalMonth(1)">›</button>
+        </div>
+        <div class="cal-week">
+          ${['日','一','二','三','四','五','六'].map(w => `<span>${w}</span>`).join('')}
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-summary" id="calSummary"></div>
+        <div class="checkin-set">
+          <div class="cs-label">打卡时长：</div>
+          <div class="cs-hours" id="csHours"></div>
+          <div class="cs-actions">
+            <button class="btn-primary" onclick="confirmCheckin()">确认打卡</button>
+            <button class="btn-ghost" onclick="cancelCheckin()">取消打卡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+  updateTopBar('plan');
+  drawTrendChart(records7, maxD);
+  renderCalendar();
+  renderCheckinHours();
+}
+
+function drawTrendChart(data, maxD) {
+  const el = $('#trendChart');
+  if (!el) return;
+  const W = 640, H = 240, pad = 36;
+  const innerW = W - pad * 2, innerH = H - pad * 2;
+  const step = innerW / Math.max(1, data.length - 1);
+  const yOf = v => pad + innerH - (v / maxD) * innerH;
+  const xs = data.map((d, i) => pad + i * step);
+  const pathDone = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs[i]} ${yOf(d.done)}`).join(' ');
+  const pathCorr = data.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs[i]} ${yOf(d.correct)}`).join(' ');
+  const grids = [0, 0.25, 0.5, 0.75, 1].map(g => {
+    const y = pad + innerH - g * innerH;
+    return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" class="chart-grid"/>
+            <text x="${pad-6}" y="${y+4}" text-anchor="end" class="chart-y">${Math.round(maxD*g)}</text>`;
+  }).join('');
+  const dots = data.map((d, i) => `
+    <circle cx="${xs[i]}" cy="${yOf(d.done)}" r="4" class="chart-dot done"/>
+    <text x="${xs[i]}" y="${yOf(d.done)-10}" text-anchor="middle" class="chart-y">${d.done}</text>
+    <circle cx="${xs[i]}" cy="${yOf(d.correct)}" r="4" class="chart-dot corr"/>
+    <text x="${xs[i]}" y="${yOf(d.correct)-10}" text-anchor="middle" class="chart-y">${d.correct}</text>
+    <text x="${xs[i]}" y="${H-8}" text-anchor="middle" class="chart-x">${d.date.slice(5)}</text>
+  `).join('');
+  el.innerHTML = `
+    <div class="chart-legend">
+      <span><i class="lg done"></i>做题数</span>
+      <span><i class="lg corr"></i>正确数</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
+      ${grids}
+      <path d="${pathDone}" class="chart-line done"/>
+      <path d="${pathCorr}" class="chart-line corr"/>
+      ${dots}
+    </svg>`;
+}
+
+/* 计划操作 */
+function addPlan() {
+  const content = $('#planContent').value.trim();
+  const module = $('#planModule').value;
+  const count = parseInt($('#planCount').value) || 0;
+  if (!content) { toast('请输入计划内容'); return; }
+  const t = todayStr();
+  DB.data.plans[t] = DB.data.plans[t] || [];
+  DB.data.plans[t].push({ id: uid(), content, module, count, done: false });
+  DB.save();
+  renderPlan();
+  toast('计划已添加');
+}
+
+function togglePlan(i) {
+  const t = todayStr();
+  DB.data.plans[t][i].done = !DB.data.plans[t][i].done;
+  DB.save();
+  renderPlan();
+}
+
+function delPlan(i) {
+  const t = todayStr();
+  DB.data.plans[t].splice(i, 1);
+  DB.save();
+  renderPlan();
+}
+
+/* 打卡日历 */
+let calCursor = new Date();
+let selectedHours = 1;
+
+function renderCalendar() {
+  const y = calCursor.getFullYear(), m = calCursor.getMonth();
+  $('#calTitle').textContent = `${y}年${m+1}月`;
+  const first = new Date(y, m, 1);
+  const startDay = first.getDay();
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < startDay; i++) cells.push('<span class="cal-cell empty"></span>');
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const hours = DB.data.checkins[ds] || 0;
+    const isToday = ds === todayStr();
+    const level = hours === 0 ? 0 : hours <= 1 ? 1 : hours <= 2 ? 2 : hours <= 3 ? 3 : 4;
+    cells.push(`<span class="cal-cell lv${level} ${isToday ? 'today' : ''}" onclick="selectCalDate('${ds}')">
+      ${d}${hours > 0 ? `<i>${hours}h</i>` : ''}
+    </span>`);
+  }
+  $('#calGrid').innerHTML = cells.join('');
+
+  // 月度汇总
+  let monthDays = 0, monthHours = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if (DB.data.checkins[ds]) { monthDays++; monthHours += DB.data.checkins[ds]; }
+  }
+  $('#calSummary').innerHTML = `
+    <div class="cs-item"><span>本月打卡天数</span><b>${monthDays} 天</b></div>
+    <div class="cs-item"><span>本月累计学习时长</span><b>${monthHours} h</b></div>
+    <div class="cs-item"><span>连续打卡天数</span><b>${Stats.streak()} 天</b></div>
+  `;
+}
+
+function changeCalMonth(delta) {
+  calCursor.setMonth(calCursor.getMonth() + delta);
+  renderCalendar();
+}
+
+function renderCheckinHours() {
+  const opts = [0.5,1,1.5,2,2.5,3,3.5,4];
+  $('#csHours').innerHTML = opts.map(h => `
+    <button class="hour-btn ${h === selectedHours ? 'active' : ''}" onclick="selectHours(${h})">${h}h</button>
+  `).join('');
+}
+
+function selectHours(h) {
+  selectedHours = h;
+  renderCheckinHours();
+}
+
+let selectedCalDate = null;
+function selectCalDate(ds) {
+  selectedCalDate = ds;
+  const exist = DB.data.checkins[ds];
+  if (exist) selectedHours = exist;
+  renderCheckinHours();
+  toast(`已选择 ${ds}`);
+}
+
+function confirmCheckin() {
+  const ds = selectedCalDate || todayStr();
+  DB.data.checkins[ds] = selectedHours;
+  DB.data.studyTime[ds] = (DB.data.studyTime[ds] || 0) + selectedHours;
+  DB.save();
+  renderCalendar();
+  toast(`${ds} 打卡成功，学习 ${selectedHours}h`);
+}
+
+function cancelCheckin() {
+  const ds = selectedCalDate || todayStr();
+  if (DB.data.checkins[ds]) {
+    const h = DB.data.checkins[ds];
+    delete DB.data.checkins[ds];
+    DB.data.studyTime[ds] = Math.max(0, (DB.data.studyTime[ds] || 0) - h);
+    DB.save();
+    renderCalendar();
+    toast('已取消打卡');
+  } else {
+    toast('当日无打卡记录');
+  }
+}
+
+/* ---------- 错题记录页（汇总） ---------- */
+function renderWrong() {
+  const main = $('#main');
+  // 统计各模块错题数
+  const stats = MODULES.map(m => ({ ...m, count: (DB.data.wrongs[m.key] || []).length }));
+  const total = stats.reduce((s, m) => s + m.count, 0);
+
+  main.innerHTML = `
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">错题总数</div><div class="stat-val">${total}<span>题</span></div></div>
+      ${stats.map(m => `
+        <div class="stat-card"><div class="stat-label">${m.icon} ${m.name}</div><div class="stat-val">${m.count}<span>题</span></div></div>
+      `).join('')}
+    </div>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>错题汇总
+        <div class="filter-tabs">
+          <button class="ftab active" data-f="all" onclick="filterWrong('all')">全部</button>
+          ${MODULES.map(m => `<button class="ftab" data-f="${m.key}" onclick="filterWrong('${m.key}')">${m.icon} ${m.name}</button>`).join('')}
+        </div>
+      </div>
+      <div id="wrongAllBox">
+        ${renderWrongAll('all')}
+      </div>
+    </section>
+  `;
+  updateTopBar('wrong');
+}
+
+function renderWrongAll(filter) {
+  let html = '';
+  const list = filter === 'all' ? MODULES : [moduleMap[filter]];
+  let any = false;
+  list.forEach(m => {
+    const ws = DB.data.wrongs[m.key] || [];
+    if (ws.length === 0) return;
+    any = true;
+    // 按分类分组
+    const byCat = {};
+    ws.forEach(w => { (byCat[w.cat] = byCat[w.cat] || []).push(w); });
+    html += `
+      <div class="wrong-mod-block">
+        <div class="wrong-mod-title">${m.icon} ${m.name} <span>${ws.length}题</span></div>
+        ${Object.entries(byCat).map(([cat, arr]) => `
+          <div class="wrong-cat">
+            <div class="wrong-cat-title">${cat} <span>${arr.length}题</span></div>
+            ${arr.map(w => `
+              <div class="wrong-item">
+                <div class="wrong-q">${w.q}</div>
+                <div class="wrong-opts">
+                  ${w.opts.map((o, i) => `
+                    <span class="wopt ${i === w.ans ? 'ans' : (i === w.sel ? 'sel' : '')}">${String.fromCharCode(65+i)}. ${o}</span>
+                  `).join('')}
+                </div>
+                <div class="wrong-exp"><b>解析：</b>${w.exp}</div>
+                <button class="btn-mini danger" onclick="removeWrongAll('${m.key}','${w.id}')">移除</button>
+              </div>
+            `).join('')}
+          </div>
+        `).join('')}
+      </div>`;
+  });
+  if (!any) html = '<div class="empty">暂无错题，继续保持～ 🎉</div>';
+  return html;
+}
+
+function filterWrong(f) {
+  $$('.ftab').forEach(b => b.classList.toggle('active', b.dataset.f === f));
+  $('#wrongAllBox').innerHTML = renderWrongAll(f);
+}
+
+function removeWrongAll(mk, wid) {
+  DB.data.wrongs[mk] = (DB.data.wrongs[mk] || []).filter(w => w.id !== wid);
+  DB.save();
+  const active = $('.ftab.active').dataset.f;
+  $('#wrongAllBox').innerHTML = renderWrongAll(active);
+  toast('已移除');
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  let el = $('#toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+/* ---------- 修改用户名 ---------- */
+function editUserName() {
+  const v = prompt('请输入你的昵称：', DB.data.user.name);
+  if (v && v.trim()) {
+    DB.data.user.name = v.trim();
+    DB.save();
+    $('#userNameDisplay').textContent = v.trim();
+    if ($('#pageTitle') && $('.hero-hi')) {
+      // 首页重新渲染
+      if (ROUTES[getCurrentRoute()] === renderHome) renderHome();
+    }
+    toast('已更新');
+  }
+}
+
+function getCurrentRoute() {
+  const a = $('.nav-item.active');
+  return a ? a.dataset.route : 'home';
+}
+
+/* ---------- 重置数据 ---------- */
+function resetAll() {
+  if (confirm('确定要重置所有数据吗？此操作不可恢复。')) {
+    DB.reset();
+    initData();
+    navigate('home');
+    toast('已重置');
+  }
+}
+
+/* ---------- 启动 ---------- */
+function boot() {
+  try {
+    initData();
+    // 渲染导航
+    const navItems = [
+      { route: 'home', icon: '🏠', name: '首页总览' },
+      { route: 'common', icon: '📚', name: '常识判断' },
+      { route: 'hotspot', icon: '📰', name: '时政热点' },
+      { route: 'speech', icon: '📖', name: '言语理解' },
+      { route: 'reasoning', icon: '🧩', name: '判断推理' },
+      { route: 'quantity', icon: '📕', name: '数量关系' },
+      { route: 'data', icon: '🗞️', name: '资料分析' },
+      { route: 'plan', icon: '📆', name: '每日计划' },
+      { route: 'wrong', icon: '📝', name: '错题记录' },
+    ];
+    const navEl = $('#nav');
+    if (navEl) {
+      navEl.innerHTML = navItems.map(i => `
+        <div class="nav-item ${i.route === 'home' ? 'active' : ''}" data-route="${i.route}" onclick="navigate('${i.route}')">
+          <span class="nav-icon">${i.icon}</span>
+          <span class="nav-name">${i.name}</span>
+        </div>
+      `).join('') + `
+        <div class="nav-footer">
+          <div class="nav-user" onclick="editUserName()">
+            <span class="nav-avatar">🌰</span>
+            <span class="nav-uname" id="userNameDisplay">${DB.data.user.name}</span>
+          </div>
+          <div class="nav-backup">
+            <button class="btn-ghost sm" onclick="exportData()">导出备份</button>
+            <button class="btn-ghost sm" onclick="importData()">导入备份</button>
+          </div>
+          <button class="btn-ghost sm danger" onclick="resetAll()">重置数据</button>
+        </div>
+      `;
+    }
+    navigate('home');
+    // 启动后自动抓取最新时政（不阻塞界面）
+    setTimeout(() => {
+      Fetcher.autoUpdate((res) => {
+        if (res && !res.skipped && (res.politics > 0 || res.sci > 0)) {
+          toast(`已更新 ${res.politics} 条时政、${res.sci} 条科学要闻`);
+          // 若当前在时政页则刷新
+          if (getCurrentRoute() === 'hotspot') renderHotspot();
+        }
+      });
+    }, 1500);
+  } catch(err) {
+    console.error('[boot error]', err);
+    const main = $('#main');
+    if (main) main.innerHTML = `
+      <div class="block">
+        <div class="block-title">⚠️ 启动遇到问题</div>
+        <div class="empty">${String(err && err.message || err)}</div>
+      </div>`;
+  }
+}
+
+/* ---------- 数据备份：导出/导入 ---------- */
+function exportData() {
+  try {
+    const json = JSON.stringify(DB.data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `栗子工作台备份_${todayStr()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('备份已下载');
+  } catch(e) { toast('导出失败'); }
+}
+
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const obj = JSON.parse(ev.target.result);
+        if (!obj.user || !obj.questions) throw new Error('格式不符');
+        if (!confirm('导入将覆盖当前所有数据，确定吗？')) return;
+        DB.data = obj;
+        // 补全字段
+        const def = DB.defaults();
+        for (const k in def) if (!(k in DB.data)) DB.data[k] = def[k];
+        for (const m of MODULES) {
+          if (!DB.data.questions[m.key]) DB.data.questions[m.key] = [];
+          if (!DB.data.wrongs[m.key]) DB.data.wrongs[m.key] = [];
+        }
+        DB.save();
+        navigate('home');
+        toast('备份已恢复');
+      } catch(err) { toast('文件格式错误'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+/* ---------- 手动刷新时政 ---------- */
+function refreshHotspot() {
+  toast('正在刷新时政…');
+  // 强制更新
+  try { localStorage.removeItem(Fetcher.lastUpdateKey); } catch(e) {}
+  Fetcher.autoUpdate((res) => {
+    if (res && !res.skipped) {
+      toast(`已更新 ${res.politics} 条时政、${res.sci} 条科学要闻`);
+      renderHotspot();
+    } else if (res && res.skipped) {
+      toast('刚刚已刷新过，6小时后再试');
+    } else {
+      toast('刷新失败，请稍后重试');
+    }
+  });
+}
+
+/* ---------- 手机端菜单 ---------- */
+function showMobileMenu() {
+  showModal(`
+    <div style="padding:20px;">
+      <h3 style="margin-bottom:14px;color:var(--pink-600);">🌰 数据管理</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-primary" onclick="closeModal();exportData()">📥 导出备份</button>
+        <button class="btn-primary" onclick="closeModal();importData()">📤 导入备份</button>
+        <button class="btn-ghost" onclick="closeModal();refreshHotspot()">🔄 刷新时政</button>
+        <button class="btn-ghost" onclick="closeModal();editUserName()">✏️ 修改昵称</button>
+        <button class="btn-ghost" onclick="closeModal();resetAll()" style="color:#e85a5a;border-color:#ffd5d5;">🗑 重置数据</button>
+      </div>
+    </div>
+  `);
+}
+
+// 兼容多种启动时机
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+
+</script>
+</body>
+</html>
