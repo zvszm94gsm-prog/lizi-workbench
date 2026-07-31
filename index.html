@@ -1140,9 +1140,10 @@ body {
   .mod-stat-table { font-size: 12px; }
   .mst-row { grid-template-columns: 1.5fr 1fr 1fr 1fr; padding: 9px 10px; }
 
-  .cal-grid { gap: 2px; }
-  .cal-cell { font-size: 10px; border-radius: 6px; }
-  .cal-cell i { font-size: 8px; }
+  .cal-grid { gap: 3px; }
+  .cal-cell { font-size: 12px; border-radius: 6px; min-width: 0; overflow: hidden; }
+  .cal-cell i { font-size: 9px; }
+  .cal-week span { font-size: 11px; padding: 4px 0; }
   .cal-summary { grid-template-columns: 1fr; gap: 8px; }
   .cs-item b { font-size: 16px; }
 
@@ -1207,6 +1208,89 @@ body {
 .hs-tag.sci {
   background: linear-gradient(135deg, #6bcf94, #4fb877);
 }
+
+/* ---------- 试卷分析 ---------- */
+.paper-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pf-row {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.pf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 180px;
+}
+.pf-field.full { width: 100%; flex: 1 1 100%; }
+.pf-field label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.pf-field .input, .pf-field .select { width: 100%; }
+.pf-actions {
+  width: 100%;
+  text-align: right;
+}
+
+.paper-item {
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.paper-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.paper-type {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+}
+.paper-type.行测 { background: linear-gradient(135deg, #ff8aa8, #f76d8e); }
+.paper-type.申论 { background: linear-gradient(135deg, #8ec9ff, #6ab0ff); }
+.paper-type.综应 { background: linear-gradient(135deg, #b8a8ff, #9b85ff); }
+.paper-name { font-size: 14px; font-weight: 700; color: var(--text-1); flex: 1; }
+.paper-date { font-size: 11px; color: var(--text-3); }
+.paper-scores {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.ps-item { display: flex; flex-direction: column; gap: 2px; }
+.ps-item span { font-size: 11px; color: var(--text-3); }
+.ps-item b { font-size: 14px; color: var(--text-1); }
+.paper-sec, .paper-note {
+  font-size: 12px;
+  color: var(--text-2);
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-top: 6px;
+  line-height: 1.7;
+}
+.paper-sec b, .paper-note b { color: var(--pink-600); }
+
+/* 速记搜索框 */
+.note-search {
+  margin-bottom: 12px;
+}
+.note-search .input { width: 100%; }
 
 /* ---------- 手动记录做题量 ---------- */
 .manual-input-row {
@@ -1279,17 +1363,7 @@ body {
         <div class="logo-icon">🌰</div>
         <div class="logo-text">栗子的工作台<small>考公备考，从今天开始</small></div>
       </div>
-      <nav id="nav" class="nav-list">
-    <div class="nav-item active" data-route="home" onclick="navigate('home')"><span class="nav-icon">🏠</span><span class="nav-name">首页总览</span></div>
-    <div class="nav-item" data-route="common" onclick="navigate('common')"><span class="nav-icon">📚</span><span class="nav-name">常识判断</span></div>
-    <div class="nav-item" data-route="hotspot" onclick="navigate('hotspot')"><span class="nav-icon">📰</span><span class="nav-name">时政热点</span></div>
-    <div class="nav-item" data-route="speech" onclick="navigate('speech')"><span class="nav-icon">📖</span><span class="nav-name">言语理解</span></div>
-    <div class="nav-item" data-route="reasoning" onclick="navigate('reasoning')"><span class="nav-icon">🧩</span><span class="nav-name">判断推理</span></div>
-    <div class="nav-item" data-route="quantity" onclick="navigate('quantity')"><span class="nav-icon">📕</span><span class="nav-name">数量关系</span></div>
-    <div class="nav-item" data-route="data" onclick="navigate('data')"><span class="nav-icon">🗞️</span><span class="nav-name">资料分析</span></div>
-    <div class="nav-item" data-route="plan" onclick="navigate('plan')"><span class="nav-icon">📆</span><span class="nav-name">每日计划</span></div>
-    <div class="nav-item" data-route="wrong" onclick="navigate('wrong')"><span class="nav-icon">📝</span><span class="nav-name">错题记录</span></div>
-  </nav>
+      <nav id="nav" class="nav-list"></nav>
     </aside>
 
     <!-- 主内容区 -->
@@ -1302,7 +1376,7 @@ body {
           <button class="topbar-menu" onclick="showMobileMenu()" aria-label="菜单">☰</button>
         </div>
       </div>
-      <div id="main"><div class="block"><div class="block-title">正在加载...</div><div class="empty">页面正在准备中，请稍候</div></div></div>
+      <div id="main"></div>
     </main>
   </div>
 
@@ -1340,6 +1414,8 @@ const DB = {
       hotspot: [],
       // 中国科学报要闻
       sciNews: [],
+      // 试卷记录
+      papers: [],
       // 每日计划
       plans: {}, // {date: [planItem]}
       // 做题记录（按日）
@@ -1661,9 +1737,6 @@ const Stats = {
     }
     return n;
   },
-  moduleWrong(mk) {
-    return (DB.data.wrongs[mk] || []).length;
-  },
   moduleRate(mk) {
     let done = 0, corr = 0;
     for (const date in DB.data.records) {
@@ -1746,8 +1819,8 @@ const ROUTES = {
   reasoning: () => renderSubject('reasoning'),
   quantity: () => renderSubject('quantity'),
   data: () => renderSubject('data'),
+  paper: renderPaper,
   plan: renderPlan,
-  wrong: renderWrong,
 };
 
 function navigate(route) {
@@ -1771,7 +1844,7 @@ function updateTopBar(route) {
   let title = '首页总览';
   if (m) title = m.name;
   else if (route === 'plan') title = '每日计划';
-  else if (route === 'wrong') title = '错题记录';
+  else if (route === 'paper') title = '试卷分析';
   $('#pageTitle').textContent = title;
   const d = new Date();
   const week = ['日','一','二','三','四','五','六'][d.getDay()];
@@ -1793,6 +1866,8 @@ function renderHome() {
   const cards6 = MODULES.map(m => {
     const done = Stats.todayDone(m.key);
     const rate = done > 0 ? Math.round(Stats.todayCorrect(m.key) / done * 100) : 0;
+    const total = Stats.moduleTotal(m.key);
+    const totalRate = Stats.moduleRate(m.key);
     return `
       <div class="mod-card" onclick="navigate('${m.key}')">
         <div class="mod-card-icon">${m.icon}</div>
@@ -1801,7 +1876,11 @@ function renderHome() {
           <span>今日 <b>${done}</b> 题</span>
           <span class="rate">正确率 <b>${rate}%</b></span>
         </div>
-        <div class="mod-card-bar"><i style="width:${rate}%"></i></div>
+        <div class="mod-card-stat">
+          <span>累计 <b>${total}</b> 题</span>
+          <span class="rate">总正确率 <b>${totalRate}%</b></span>
+        </div>
+        <div class="mod-card-bar"><i style="width:${totalRate}%"></i></div>
       </div>`;
   }).join('');
 
@@ -1848,8 +1927,73 @@ function renderHome() {
       <div class="block-title"><span class="dot"></span>近7日学习时长</div>
       <div class="chart-box" id="studyChart"></div>
     </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>打卡日历</div>
+      <div class="checkin-box">
+        <div class="cal-head">
+          <button class="cal-nav" onclick="changeCalMonth(-1)">‹</button>
+          <span id="calTitle"></span>
+          <button class="cal-nav" onclick="changeCalMonth(1)">›</button>
+        </div>
+        <div class="cal-week">
+          ${['日','一','二','三','四','五','六'].map(w => `<span>${w}</span>`).join('')}
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-summary" id="calSummary"></div>
+        <div class="checkin-set">
+          <div class="cs-label">打卡时长：</div>
+          <div class="cs-hours" id="csHours"></div>
+          <div class="cs-actions">
+            <button class="btn-primary" onclick="confirmCheckin()">确认打卡</button>
+            <button class="btn-ghost" onclick="cancelCheckin()">取消打卡</button>
+          </div>
+        </div>
+      </div>
+    </section>
   `;
   updateTopBar('home');
+  drawStudyChart(study7, maxH);
+  renderCalendar();
+  renderCheckinHours();
+}
+
+/* 局部刷新首页统计（不重绘日历，避免丢失选中状态） */
+function refreshHomeStats() {
+  const activeNav = $('.nav-item.active');
+  if (!activeNav || activeNav.dataset.route !== 'home') return;
+  // 刷新 hero 统计卡
+  const heroCards = $$('.hero-card');
+  if (heroCards.length >= 3) {
+    heroCards[0].querySelector('.hero-card-val').innerHTML = `${Stats.todayTotalDone()}<span>题</span>`;
+    heroCards[1].querySelector('.hero-card-val').innerHTML = `${Stats.todayRate()}<span>%</span>`;
+    heroCards[2].querySelector('.hero-card-val').innerHTML = `${Stats.streak()}<span>天</span>`;
+  }
+  // 刷新模块概览
+  const cards = $$('.mod-card');
+  MODULES.forEach((m, i) => {
+    if (!cards[i]) return;
+    const done = Stats.todayDone(m.key);
+    const rate = done > 0 ? Math.round(Stats.todayCorrect(m.key) / done * 100) : 0;
+    const total = Stats.moduleTotal(m.key);
+    const totalRate = Stats.moduleRate(m.key);
+    const stats = cards[i].querySelectorAll('.mod-card-stat');
+    if (stats[0]) stats[0].innerHTML = `<span>今日 <b>${done}</b> 题</span><span class="rate">正确率 <b>${rate}%</b></span>`;
+    if (stats[1]) stats[1].innerHTML = `<span>累计 <b>${total}</b> 题</span><span class="rate">总正确率 <b>${totalRate}%</b></span>`;
+    const bar = cards[i].querySelector('.mod-card-bar i');
+    if (bar) bar.style.width = totalRate + '%';
+  });
+  // 刷新计划进度
+  const plan = Stats.todayPlanProgress();
+  const ppHead = $('.pp-head');
+  if (ppHead) {
+    ppHead.innerHTML = `<span>当前计划：${plan.total === 0 ? '暂无计划，去添加吧～' : `已完成 ${plan.done}/${plan.total} 项`}</span><span class="pp-rate">${plan.rate}%</span>`;
+    const ppBar = $('.pp-bar i');
+    if (ppBar) ppBar.style.width = plan.rate + '%';
+  }
+  // 刷新图表
+  const study7 = Stats.last7Study();
+  const maxH = Math.max(1, ...study7.map(x => x.hours));
   drawStudyChart(study7, maxH);
 }
 
@@ -1900,47 +2044,15 @@ function renderSubject(mk) {
   const todayDone = Stats.todayDone(mk);
   const todayRate = todayDone > 0 ? Math.round(Stats.todayCorrect(mk) / todayDone * 100) : 0;
   const total = Stats.moduleTotal(mk);
-  const wrong = (DB.data.wrongs[mk] || []).length;
 
-  // 判断是否为"保留题库"的模块（常识判断 + 时政热点）
-  const hasBank = (mk === 'common' || mk === 'hotspot');
-
-  // 题库分类卡片（仅 hasBank 模块）
-  let bankBlock = '';
-  if (hasBank) {
-    const questions = DB.data.questions[mk] || [];
-    const cats = {};
-    questions.forEach(q => {
-      if (!cats[q.cat]) cats[q.cat] = [];
-      cats[q.cat].push(q);
-    });
-    const catNames = Object.keys(cats);
-    const catCards = catNames.map((c, idx) => `
-      <div class="cat-card" id="cat-${mk}-${idx}" onclick="toggleCat('${mk}','${idx}')">
-        <div class="cat-card-head">
-          <span class="cat-card-name">${c}</span>
-          <span class="cat-card-count">${cats[c].length} 题</span>
-        </div>
-        <div class="cat-card-body" id="cat-body-${mk}-${idx}" style="display:none;">
-          ${cats[c].map(q => renderQuestionCard(q, mk)).join('')}
-        </div>
-      </div>
-    `).join('');
-    bankBlock = `
-      <section class="block">
-        <div class="block-title"><span class="dot"></span>${m.name}专项题库
-          <button class="btn-mini" onclick="uploadQuestionDialog('${mk}')">＋ 上传题库</button>
-          <span class="block-hint">长按题目可加入错题本</span>
-        </div>
-        <div class="cat-grid">${catCards}</div>
-      </section>`;
-  }
-
-  // 速记板块（仅常识判断）
+  // 速记板块（仅常识判断，带搜索功能）
   const notesBlock = (mk === 'common') ? `
     <section class="block">
       <div class="block-title"><span class="dot"></span>每日常识速记
         <button class="btn-mini" onclick="addNote()">＋ 新增词条</button>
+      </div>
+      <div class="note-search">
+        <input type="text" id="noteSearch" class="input" placeholder="🔍 搜索关键字（标题或内容）..." oninput="filterNotes(this.value)"/>
       </div>
       <div class="note-box" id="noteBox">
         ${renderNoteList()}
@@ -1948,7 +2060,8 @@ function renderSubject(mk) {
     </section>` : '';
 
   // 手动输入做题统计板块（所有模块都有）
-  const manualBlock = `
+  // 手动输入做题统计板块（仅非common模块，常识判断通过速记学习）
+  const manualBlock = (mk !== 'common') ? `
     <section class="block">
       <div class="block-title"><span class="dot"></span>手动记录做题量
         <span class="block-hint">输入正确/错误题数，点保存</span>
@@ -1965,34 +2078,45 @@ function renderSubject(mk) {
         <button class="btn-primary" onclick="saveManualRecord('${mk}')">保存记录</button>
       </div>
       <div class="manual-tip" id="manualTip-${mk}"></div>
-    </section>`;
+    </section>` : '';
 
   main.innerHTML = `
     <div class="stat-row">
       <div class="stat-card"><div class="stat-label">今日刷题量</div><div class="stat-val">${todayDone}<span>题</span></div></div>
       <div class="stat-card"><div class="stat-label">今日正确率</div><div class="stat-val">${todayRate}<span>%</span></div></div>
       <div class="stat-card"><div class="stat-label">累计做题数</div><div class="stat-val">${total}<span>题</span></div></div>
-      <div class="stat-card"><div class="stat-label">错题数</div><div class="stat-val">${wrong}<span>题</span></div></div>
+      <div class="stat-card"><div class="stat-label">今日错误数</div><div class="stat-val">${todayDone - Stats.todayCorrect(mk)}<span>题</span></div></div>
     </div>
 
     ${manualBlock}
 
-    ${bankBlock}
-
     ${notesBlock}
-
-    <section class="block">
-      <div class="block-title"><span class="dot"></span>${m.name}错题本
-        <button class="btn-mini" onclick="addWrongManual('${mk}')">＋ 新增错题</button>
-        <span class="block-hint">共 ${wrong} 题</span>
-      </div>
-      <div class="wrong-box" id="wrongBox-${mk}">
-        ${renderWrongList(mk)}
-      </div>
-    </section>
   `;
   updateTopBar(mk);
-  if (hasBank) bindLongPress(mk);
+}
+
+/* ---------- 常识速记搜索 ---------- */
+function filterNotes(keyword) {
+  const kw = (keyword || '').trim().toLowerCase();
+  const list = DB.data.notes.common || [];
+  const filtered = kw ? list.filter(n =>
+    (n.t || '').toLowerCase().includes(kw) || (n.c || '').toLowerCase().includes(kw)
+  ) : list;
+  const box = $('#noteBox');
+  if (!box) return;
+  if (filtered.length === 0) {
+    box.innerHTML = `<div class="empty">未找到含"${keyword}"的词条</div>`;
+    return;
+  }
+  box.innerHTML = filtered.map(n => `
+    <div class="note-item">
+      <div class="note-t">${n.t}</div>
+      <div class="note-c">${n.c}</div>
+      <div class="note-ops">
+        <button class="btn-mini" onclick="delNote('${n.id}')">删除</button>
+      </div>
+    </div>
+  `).join('');
 }
 
 /* ---------- 手动记录做题量 ---------- */
@@ -2008,75 +2132,6 @@ function saveManualRecord(mk) {
   DB.save();
   toast(`已记录：对 ${correct} 题，错 ${wrong} 题`);
   renderSubject(mk);
-}
-
-/* ---------- 手动新增错题 ---------- */
-function addWrongManual(mk) {
-  const m = moduleMap[mk];
-  const html = `
-    <div style="padding:18px;">
-      <h3 style="margin-bottom:12px;color:var(--pink-600);">📝 新增错题 — ${m.name}</h3>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">分类</label>
-        <input type="text" id="wrongCat" class="input" placeholder="如：法律常识 / 图形推理" style="width:100%;"/>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">题目</label>
-        <textarea id="wrongQ" class="input" placeholder="输入题干..." style="width:100%;min-height:80px;font-family:inherit;"></textarea>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">选项（每行一个，A. B. C. D.）</label>
-        <textarea id="wrongOpts" class="input" placeholder="A.选项1&#10;B.选项2&#10;C.选项3&#10;D.选项4" style="width:100%;min-height:90px;font-family:inherit;"></textarea>
-      </div>
-      <div style="display:flex;gap:10px;margin-bottom:12px;">
-        <div style="flex:1;">
-          <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">正确答案</label>
-          <select id="wrongAns" class="select" style="width:100%;">
-            <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
-          </select>
-        </div>
-        <div style="flex:1;">
-          <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">我的答案</label>
-          <select id="wrongSel" class="select" style="width:100%;">
-            <option value="-1">未作答</option>
-            <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:12px;color:var(--text-2);display:block;margin-bottom:4px;">解析</label>
-        <textarea id="wrongExp" class="input" placeholder="输入解析..." style="width:100%;min-height:60px;font-family:inherit;"></textarea>
-      </div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
-        <button class="btn-ghost" onclick="closeModal()">取消</button>
-        <button class="btn-primary" onclick="saveWrongManual('${mk}')">保存错题</button>
-      </div>
-    </div>`;
-  showModal(html);
-}
-
-function saveWrongManual(mk) {
-  const cat = $('#wrongCat').value.trim() || '未分类';
-  const q = $('#wrongQ').value.trim();
-  const optsRaw = $('#wrongOpts').value.trim().split('\n').map(s => s.trim()).filter(s => s);
-  const ans = parseInt($('#wrongAns').value) || 0;
-  const sel = parseInt($('#wrongSel').value);
-  const exp = $('#wrongExp').value.trim() || '暂无解析';
-  if (!q) { toast('请输入题目'); return; }
-  if (optsRaw.length < 2) { toast('请至少输入2个选项'); return; }
-  // 解析选项，去掉 A. B. 等前缀
-  const opts = optsRaw.map(o => o.replace(/^[A-D][.、．)\s]+/, ''));
-  DB.data.wrongs[mk] = DB.data.wrongs[mk] || [];
-  DB.data.wrongs[mk].unshift({
-    id: uid(), qid: 'manual-' + uid(), q, opts, ans, sel, exp, cat, ts: Date.now(), manual: true
-  });
-  DB.save();
-  closeModal();
-  toast('错题已保存');
-  // 刷新当前页错题本
-  const box = $(`#wrongBox-${mk}`);
-  if (box) box.innerHTML = renderWrongList(mk);
-  else renderSubject(mk);
 }
 
 function renderQuestionCard(q, mk) {
@@ -2293,26 +2348,8 @@ function renderHotspot() {
         `).join('') || '<div class="empty">暂无要闻</div>'}
       </div>
     </section>
-
-    <section class="block">
-      <div class="block-title"><span class="dot"></span>时政配套练习
-        <button class="btn-mini" onclick="uploadQuestionDialog('hotspot')">＋ 上传题库</button>
-      </div>
-      <div class="q-list">
-        ${questions.map(q => renderQuestionCard(q, 'hotspot')).join('') || '<div class="empty">暂无题目，点击右上角上传题库</div>'}
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="block-title"><span class="dot"></span>时政错题本
-        <button class="btn-mini" onclick="addWrongManual('hotspot')">＋ 新增错题</button>
-        <span class="block-hint">共 ${wrong} 题</span>
-      </div>
-      <div class="wrong-box" id="wrongBox-hotspot">${renderWrongList('hotspot')}</div>
-    </section>
   `;
   updateTopBar('hotspot');
-  bindLongPress('hotspot');
 }
 
 function renderHotspotList(list, filter) {
@@ -2562,35 +2599,9 @@ function renderPlan() {
       <div class="block-title"><span class="dot"></span>5. 趋势折线图 <span class="block-hint">近7日做题数 / 正确数</span></div>
       <div class="chart-box" id="trendChart"></div>
     </section>
-
-    <section class="block">
-      <div class="block-title"><span class="dot"></span>6. 打卡日历</div>
-      <div class="checkin-box">
-        <div class="cal-head">
-          <button class="cal-nav" onclick="changeCalMonth(-1)">‹</button>
-          <span id="calTitle"></span>
-          <button class="cal-nav" onclick="changeCalMonth(1)">›</button>
-        </div>
-        <div class="cal-week">
-          ${['日','一','二','三','四','五','六'].map(w => `<span>${w}</span>`).join('')}
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-summary" id="calSummary"></div>
-        <div class="checkin-set">
-          <div class="cs-label">打卡时长：</div>
-          <div class="cs-hours" id="csHours"></div>
-          <div class="cs-actions">
-            <button class="btn-primary" onclick="confirmCheckin()">确认打卡</button>
-            <button class="btn-ghost" onclick="cancelCheckin()">取消打卡</button>
-          </div>
-        </div>
-      </div>
-    </section>
   `;
   updateTopBar('plan');
   drawTrendChart(records7, maxD);
-  renderCalendar();
-  renderCheckinHours();
 }
 
 function drawTrendChart(data, maxD) {
@@ -2724,6 +2735,7 @@ function confirmCheckin() {
   DB.data.studyTime[ds] = (DB.data.studyTime[ds] || 0) + selectedHours;
   DB.save();
   renderCalendar();
+  refreshHomeStats();
   toast(`${ds} 打卡成功，学习 ${selectedHours}h`);
 }
 
@@ -2735,90 +2747,192 @@ function cancelCheckin() {
     DB.data.studyTime[ds] = Math.max(0, (DB.data.studyTime[ds] || 0) - h);
     DB.save();
     renderCalendar();
+    refreshHomeStats();
     toast('已取消打卡');
   } else {
     toast('当日无打卡记录');
   }
 }
 
-/* ---------- 错题记录页（汇总） ---------- */
-function renderWrong() {
+/* ---------- 试卷分析页 ---------- */
+let paperFilter = 'all'; // all / 行测 / 申论 / 综应
+
+function renderPaper() {
   const main = $('#main');
-  // 统计各模块错题数
-  const stats = MODULES.map(m => ({ ...m, count: (DB.data.wrongs[m.key] || []).length }));
-  const total = stats.reduce((s, m) => s + m.count, 0);
+  const papers = DB.data.papers || [];
+  // 统计
+  const totalPapers = papers.length;
+  const avgScore = totalPapers > 0 ? Math.round(papers.reduce((s, p) => s + (p.score / p.total * 100), 0) / totalPapers) : 0;
+  const bestScore = totalPapers > 0 ? Math.max(...papers.map(p => p.score / p.total * 100)) : 0;
+  const latestScore = totalPapers > 0 ? Math.round(papers[0].score / papers[0].total * 100) : 0;
 
   main.innerHTML = `
     <div class="stat-row">
-      <div class="stat-card"><div class="stat-label">错题总数</div><div class="stat-val">${total}<span>题</span></div></div>
-      ${stats.map(m => `
-        <div class="stat-card"><div class="stat-label">${m.icon} ${m.name}</div><div class="stat-val">${m.count}<span>题</span></div></div>
-      `).join('')}
+      <div class="stat-card"><div class="stat-label">试卷总数</div><div class="stat-val">${totalPapers}<span>套</span></div></div>
+      <div class="stat-card"><div class="stat-label">平均得分率</div><div class="stat-val">${avgScore}<span>%</span></div></div>
+      <div class="stat-card"><div class="stat-label">最高得分率</div><div class="stat-val">${Math.round(bestScore)}<span>%</span></div></div>
+      <div class="stat-card"><div class="stat-label">最近得分率</div><div class="stat-val">${latestScore}<span>%</span></div></div>
     </div>
 
     <section class="block">
-      <div class="block-title"><span class="dot"></span>错题汇总
-        <div class="filter-tabs">
-          <button class="ftab active" data-f="all" onclick="filterWrong('all')">全部</button>
-          ${MODULES.map(m => `<button class="ftab" data-f="${m.key}" onclick="filterWrong('${m.key}')">${m.icon} ${m.name}</button>`).join('')}
+      <div class="block-title"><span class="dot"></span>添加试卷记录</div>
+      <div class="paper-form" id="paperForm">
+        <div class="pf-row">
+          <div class="pf-field">
+            <label>试卷名称</label>
+            <input type="text" id="paperName" class="input" placeholder="如：2024国考行测真题"/>
+          </div>
+          <div class="pf-field">
+            <label>试卷类型</label>
+            <select id="paperType" class="select">
+              <option value="行测">行测</option>
+              <option value="申论">申论</option>
+              <option value="综应">综应</option>
+            </select>
+          </div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-field">
+            <label>做题日期</label>
+            <input type="date" id="paperDate" class="input" value="${todayStr()}"/>
+          </div>
+          <div class="pf-field">
+            <label>做题时长(分钟)</label>
+            <input type="number" id="paperDuration" class="input" placeholder="如：120" min="0"/>
+          </div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-field">
+            <label>总分</label>
+            <input type="number" id="paperTotal" class="input" placeholder="如：100" min="0" step="0.5"/>
+          </div>
+          <div class="pf-field">
+            <label>得分</label>
+            <input type="number" id="paperScore" class="input" placeholder="如：78" min="0" step="0.5"/>
+          </div>
+        </div>
+        <div class="pf-field full">
+          <label>各板块得分情况</label>
+          <textarea id="paperSections" class="input" placeholder="如：常识 8/10、言语 15/20、判断 18/20、数量 5/10、资料 8/10" style="min-height:60px;"></textarea>
+        </div>
+        <div class="pf-field full">
+          <label>错题 & 知识点备注</label>
+          <textarea id="paperNotes" class="input" placeholder="如：数量关系耗时过长，资料分析第3篇错2题，需加强图形推理" style="min-height:60px;"></textarea>
+        </div>
+        <div class="pf-actions">
+          <button class="btn-primary" onclick="addPaper()">添加记录</button>
         </div>
       </div>
-      <div id="wrongAllBox">
-        ${renderWrongAll('all')}
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>成绩趋势分析
+        <div class="filter-tabs">
+          <button class="ftab ${paperFilter==='all'?'active':''}" data-t="all" onclick="setPaperFilter('all')">全部</button>
+          <button class="ftab ${paperFilter==='行测'?'active':''}" data-t="行测" onclick="setPaperFilter('行测')">行测</button>
+          <button class="ftab ${paperFilter==='申论'?'active':''}" data-t="申论" onclick="setPaperFilter('申论')">申论</button>
+          <button class="ftab ${paperFilter==='综应'?'active':''}" data-t="综应" onclick="setPaperFilter('综应')">综应</button>
+        </div>
       </div>
+      <div class="chart-box" id="paperChart"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title"><span class="dot"></span>试卷记录列表 <span class="block-hint">共 ${papers.length} 套</span></div>
+      <div id="paperList">${renderPaperList(papers)}</div>
     </section>
   `;
-  updateTopBar('wrong');
+  updateTopBar('paper');
+  drawPaperChart(papers, paperFilter);
 }
 
-function renderWrongAll(filter) {
-  let html = '';
-  const list = filter === 'all' ? MODULES : [moduleMap[filter]];
-  let any = false;
-  list.forEach(m => {
-    const ws = DB.data.wrongs[m.key] || [];
-    if (ws.length === 0) return;
-    any = true;
-    // 按分类分组
-    const byCat = {};
-    ws.forEach(w => { (byCat[w.cat] = byCat[w.cat] || []).push(w); });
-    html += `
-      <div class="wrong-mod-block">
-        <div class="wrong-mod-title">${m.icon} ${m.name} <span>${ws.length}题</span></div>
-        ${Object.entries(byCat).map(([cat, arr]) => `
-          <div class="wrong-cat">
-            <div class="wrong-cat-title">${cat} <span>${arr.length}题</span></div>
-            ${arr.map(w => `
-              <div class="wrong-item">
-                <div class="wrong-q">${w.q}</div>
-                <div class="wrong-opts">
-                  ${w.opts.map((o, i) => `
-                    <span class="wopt ${i === w.ans ? 'ans' : (i === w.sel ? 'sel' : '')}">${String.fromCharCode(65+i)}. ${o}</span>
-                  `).join('')}
-                </div>
-                <div class="wrong-exp"><b>解析：</b>${w.exp}</div>
-                <button class="btn-mini danger" onclick="removeWrongAll('${m.key}','${w.id}')">移除</button>
-              </div>
-            `).join('')}
-          </div>
-        `).join('')}
-      </div>`;
-  });
-  if (!any) html = '<div class="empty">暂无错题，继续保持～ 🎉</div>';
-  return html;
+function setPaperFilter(t) {
+  paperFilter = t;
+  renderPaper();
 }
 
-function filterWrong(f) {
-  $$('.ftab').forEach(b => b.classList.toggle('active', b.dataset.f === f));
-  $('#wrongAllBox').innerHTML = renderWrongAll(f);
-}
-
-function removeWrongAll(mk, wid) {
-  DB.data.wrongs[mk] = (DB.data.wrongs[mk] || []).filter(w => w.id !== wid);
+function addPaper() {
+  const name = $('#paperName').value.trim();
+  const type = $('#paperType').value;
+  const date = $('#paperDate').value || todayStr();
+  const duration = parseInt($('#paperDuration').value) || 0;
+  const total = parseFloat($('#paperTotal').value) || 0;
+  const score = parseFloat($('#paperScore').value) || 0;
+  const sections = $('#paperSections').value.trim();
+  const notes = $('#paperNotes').value.trim();
+  if (!name) { toast('请输入试卷名称'); return; }
+  if (total <= 0) { toast('请输入总分'); return; }
+  DB.data.papers.unshift({ id: uid(), name, type, date, duration, total, score, sections, notes, ts: Date.now() });
   DB.save();
-  const active = $('.ftab.active').dataset.f;
-  $('#wrongAllBox').innerHTML = renderWrongAll(active);
-  toast('已移除');
+  toast('试卷记录已添加');
+  renderPaper();
+}
+
+function renderPaperList(papers) {
+  if (papers.length === 0) return '<div class="empty">暂无试卷记录，快去添加吧～</div>';
+  return papers.map(p => {
+    const rate = Math.round(p.score / p.total * 100);
+    const rateColor = rate >= 80 ? '#6bcf94' : rate >= 60 ? '#ffd98e' : '#ff8aa8';
+    return `
+      <div class="paper-item">
+        <div class="paper-head">
+          <span class="paper-type ${p.type}">${p.type}</span>
+          <span class="paper-name">${p.name}</span>
+          <span class="paper-date">${p.date}</span>
+          <button class="btn-mini danger" onclick="delPaper('${p.id}')">删除</button>
+        </div>
+        <div class="paper-scores">
+          <div class="ps-item"><span>得分</span><b>${p.score}/${p.total}</b></div>
+          <div class="ps-item"><span>得分率</span><b style="color:${rateColor}">${rate}%</b></div>
+          <div class="ps-item"><span>时长</span><b>${p.duration}分钟</b></div>
+        </div>
+        ${p.sections ? `<div class="paper-sec"><b>板块得分：</b>${p.sections}</div>` : ''}
+        ${p.notes ? `<div class="paper-note"><b>备注：</b>${p.notes}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function delPaper(id) {
+  DB.data.papers = DB.data.papers.filter(p => p.id !== id);
+  DB.save();
+  renderPaper();
+  toast('已删除');
+}
+
+function drawPaperChart(papers, filter) {
+  const el = $('#paperChart');
+  if (!el) return;
+  const list = filter === 'all' ? papers : papers.filter(p => p.type === filter);
+  if (list.length === 0) { el.innerHTML = '<div class="empty">暂无该类型试卷数据</div>'; return; }
+  // 按日期升序
+  const sorted = list.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+  const data = sorted.map(p => ({ date: p.date, name: p.name, rate: Math.round(p.score / p.total * 100) }));
+  const W = 640, H = 240, pad = 40;
+  const innerW = W - pad * 2, innerH = H - pad * 2;
+  const maxR = 100;
+  const step = data.length > 1 ? innerW / (data.length - 1) : 0;
+  const pts = data.map((d, i) => ({
+    x: data.length > 1 ? pad + i * step : pad + innerW / 2,
+    y: pad + innerH - (d.rate / maxR) * innerH,
+    ...d
+  }));
+  const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+  const grids = [0, 25, 50, 75, 100].map(g => {
+    const y = pad + innerH - (g / maxR) * innerH;
+    return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" class="chart-grid"/>
+            <text x="${pad-6}" y="${y+4}" text-anchor="end" class="chart-y">${g}%</text>`;
+  }).join('');
+  const dots = pts.map(p => `
+    <circle cx="${p.x}" cy="${p.y}" r="5" class="chart-dot"/>
+    <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" class="chart-y">${p.rate}%</text>
+    <text x="${p.x}" y="${H - 8}" text-anchor="middle" class="chart-x">${p.date.slice(5)}</text>
+  `).join('');
+  el.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
+      ${grids}
+      <path d="${path}" class="chart-line"/>
+      ${dots}
+    </svg>`;
 }
 
 /* ---------- Toast ---------- */
@@ -2879,8 +2993,8 @@ function boot() {
       { route: 'reasoning', icon: '🧩', name: '判断推理' },
       { route: 'quantity', icon: '📕', name: '数量关系' },
       { route: 'data', icon: '🗞️', name: '资料分析' },
+      { route: 'paper', icon: '📄', name: '试卷分析' },
       { route: 'plan', icon: '📆', name: '每日计划' },
-      { route: 'wrong', icon: '📝', name: '错题记录' },
     ];
     const navEl = $('#nav');
     if (navEl) {
@@ -2961,7 +3075,6 @@ function importData() {
         for (const k in def) if (!(k in DB.data)) DB.data[k] = def[k];
         for (const m of MODULES) {
           if (!DB.data.questions[m.key]) DB.data.questions[m.key] = [];
-          if (!DB.data.wrongs[m.key]) DB.data.wrongs[m.key] = [];
         }
         DB.save();
         navigate('home');
@@ -3012,6 +3125,28 @@ if (document.readyState === 'loading') {
 } else {
   boot();
 }
+
+/* 屏幕旋转/尺寸变化时重新渲染当前页（图表自适应） */
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const active = $('.nav-item.active');
+    if (!active) return;
+    const route = active.dataset.route;
+    const fn = ROUTES[route];
+    if (fn) fn();
+  }, 250);
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => {
+    const active = $('.nav-item.active');
+    if (!active) return;
+    const route = active.dataset.route;
+    const fn = ROUTES[route];
+    if (fn) fn();
+  }, 300);
+});
 
 </script>
 </body>
